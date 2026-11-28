@@ -41,4 +41,4 @@ Dynamic-range reduces model-file size by 69.83% for Fast-SCNN and 67.34% for ENe
 
 The four figures contain PlantSeg samples. The source dataset record identifies PlantSeg v7 as CC BY-NC 4.0; the specific image URLs and license labels are recorded in image_credits.csv. This license does not cover the repository code or change the original source-image rights. See the [PlantSeg v7 record](https://zenodo.org/records/17719108).
 
-The original training log was unavailable. The checkpoint's training hardware, epoch count and seed could not be verified. Do not infer these from this inference run.
+The team subsequently provided the original epoch logs and confirmed training on an NVIDIA RTX 3090. The [training summary](../README.md#huấn-luyện-mô-hình) links both CSV files and reports the best validation IoU for each model. The training seed remains unknown.

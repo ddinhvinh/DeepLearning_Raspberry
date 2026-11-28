@@ -1,0 +1,2 @@
+# Preserve the original CSV bytes for checksum verification.
+*/train_log.csv -text whitespace=cr-at-eol

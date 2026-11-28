@@ -74,7 +74,16 @@ Script xuất summary.csv, paired_delta.csv, per_image.csv, benchmark.csv, selec
 
 ## Huấn luyện mô hình
 
-Các lệnh train.py trong repository là cấu hình mã nguồn, không phải log chứng minh checkpoint đã dùng đúng các tham số đó. Log huấn luyện gốc không có trong repository, vì vậy số epoch thực tế, seed, môi trường và phần cứng huấn luyện chưa được xác minh. Không dùng seed 42 của script đánh giá làm seed huấn luyện.
+Theo xác nhận của nhóm, Fast-SCNN và ENet được huấn luyện trên GPU **NVIDIA RTX 3090**. Bảng dưới dùng cột `val_iou_score` trong nhật ký từng mô hình để xác định epoch có IoU cao nhất trên tập xác thực.
+
+| Mô hình | Tổng số epoch | IoU xác thực cao nhất | Epoch đạt đỉnh (đếm từ 1) | Nhật ký gốc |
+|---|---:|---:|---:|---|
+| Fast-SCNN | 58 | 0,4668 | 48 | [CSV Fast-SCNN](training_logs/fast_scnn/train_log.csv) |
+| ENet | 26 | 0,4105 | 16 | [CSV ENet](training_logs/enet/train_log.csv) |
+
+Cột `epoch` trong CSV bắt đầu từ 0. Để đối chiếu hai giá trị trong bảng, xem dòng có `epoch=47` của Fast-SCNN và `epoch=15` của ENet. Các chỉ số IoU ở mục Raspberry Pi 4 được đo riêng trên tập kiểm tra.
+
+Khi đối chiếu trọng số của hai checkpoint dùng để xuất TFLite với tệp `best.keras` tương ứng, toàn bộ 152 tensor trọng số của Fast-SCNN và 200 tensor của ENet đều trùng khớp. Hồ sơ hiện có chưa xác định được seed huấn luyện của hai mô hình.
 
 Xem [hướng dẫn đọc kết quả](revision_results/README.md) để biết cách tính IoU, Dice và độ trễ.
 

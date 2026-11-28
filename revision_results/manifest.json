@@ -1,0 +1,1667 @@
+{
+  "repo_commit": "7da261e5e64a35f8cd7aa04527d9e4da3cf61b52",
+  "dataset_version_claim": "PlantSeg v7; verify original archive and training logs",
+  "test_split_sha256": "cbc670ce86dc2667b277d1810929e3c4bdb42f6de4102cfaedd6f625f4bcd273",
+  "test_count": 1561,
+  "tensorflow_export": "2.16.2",
+  "keras_export": null,
+  "python_export": "3.11.18 (main, Oct 26 2026, 14:08:50) [MSC v.1944 64 bit (AMD64)]",
+  "preprocess_sha256": "5e9549bd0de631ae3e3ca2afc702ae2d4c74847743e7f83c4be9d9d87784ea2a",
+  "threshold": 0.5,
+  "threshold_rule": "strict >",
+  "models": {
+    "fast": {
+      "checkpoint": "final_model_fast.keras",
+      "checkpoint_sha256": "3f6b8b9f7dbd1582875d64038a4082d97e2bcd8893413ee1f5181bdc6f5026a3",
+      "checkpoint_loading": "full_model",
+      "checkpoint_bytes": 7045104,
+      "total_params": 552113,
+      "trainable_params": 539569,
+      "nontrainable_params": 12544,
+      "layers": [
+        {
+          "name": "input_1",
+          "type": "InputLayer",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d",
+          "type": "Conv2D",
+          "params": 864,
+          "activation": "linear",
+          "filters": 32
+        },
+        {
+          "name": "batch_normalization",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d",
+          "type": "DepthwiseConv2D",
+          "params": 288,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_1",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_1",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_1",
+          "type": "Conv2D",
+          "params": 1536,
+          "activation": "linear",
+          "filters": 48
+        },
+        {
+          "name": "batch_normalization_2",
+          "type": "BatchNormalization",
+          "params": 192,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_2",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d_1",
+          "type": "DepthwiseConv2D",
+          "params": 432,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_3",
+          "type": "BatchNormalization",
+          "params": 192,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_3",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_2",
+          "type": "Conv2D",
+          "params": 3072,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_4",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_4",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_3",
+          "type": "Conv2D",
+          "params": 24576,
+          "activation": "linear",
+          "filters": 384
+        },
+        {
+          "name": "batch_normalization_5",
+          "type": "BatchNormalization",
+          "params": 1536,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_5",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d_2",
+          "type": "DepthwiseConv2D",
+          "params": 3456,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_6",
+          "type": "BatchNormalization",
+          "params": 1536,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_6",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_4",
+          "type": "Conv2D",
+          "params": 24576,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_7",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_5",
+          "type": "Conv2D",
+          "params": 24576,
+          "activation": "linear",
+          "filters": 384
+        },
+        {
+          "name": "batch_normalization_8",
+          "type": "BatchNormalization",
+          "params": 1536,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_7",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d_3",
+          "type": "DepthwiseConv2D",
+          "params": 3456,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_9",
+          "type": "BatchNormalization",
+          "params": 1536,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_8",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_6",
+          "type": "Conv2D",
+          "params": 24576,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_10",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_7",
+          "type": "Conv2D",
+          "params": 24576,
+          "activation": "linear",
+          "filters": 384
+        },
+        {
+          "name": "batch_normalization_11",
+          "type": "BatchNormalization",
+          "params": 1536,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_9",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d_4",
+          "type": "DepthwiseConv2D",
+          "params": 3456,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_12",
+          "type": "BatchNormalization",
+          "params": 1536,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_10",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_8",
+          "type": "Conv2D",
+          "params": 36864,
+          "activation": "linear",
+          "filters": 96
+        },
+        {
+          "name": "batch_normalization_13",
+          "type": "BatchNormalization",
+          "params": 384,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_9",
+          "type": "Conv2D",
+          "params": 55296,
+          "activation": "linear",
+          "filters": 576
+        },
+        {
+          "name": "batch_normalization_14",
+          "type": "BatchNormalization",
+          "params": 2304,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_11",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d_5",
+          "type": "DepthwiseConv2D",
+          "params": 5184,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_15",
+          "type": "BatchNormalization",
+          "params": 2304,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_12",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_10",
+          "type": "Conv2D",
+          "params": 55296,
+          "activation": "linear",
+          "filters": 96
+        },
+        {
+          "name": "batch_normalization_16",
+          "type": "BatchNormalization",
+          "params": 384,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_1",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_11",
+          "type": "Conv2D",
+          "params": 55296,
+          "activation": "linear",
+          "filters": 576
+        },
+        {
+          "name": "batch_normalization_17",
+          "type": "BatchNormalization",
+          "params": 2304,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_13",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d_6",
+          "type": "DepthwiseConv2D",
+          "params": 5184,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_18",
+          "type": "BatchNormalization",
+          "params": 2304,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_14",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_12",
+          "type": "Conv2D",
+          "params": 73728,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "batch_normalization_19",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "average_pooling2d",
+          "type": "AveragePooling2D",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "average_pooling2d_1",
+          "type": "AveragePooling2D",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "average_pooling2d_2",
+          "type": "AveragePooling2D",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_13",
+          "type": "Conv2D",
+          "params": 4096,
+          "activation": "linear",
+          "filters": 32
+        },
+        {
+          "name": "conv2d_14",
+          "type": "Conv2D",
+          "params": 4096,
+          "activation": "linear",
+          "filters": 32
+        },
+        {
+          "name": "conv2d_15",
+          "type": "Conv2D",
+          "params": 4096,
+          "activation": "linear",
+          "filters": 32
+        },
+        {
+          "name": "batch_normalization_20",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_21",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_22",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_15",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_16",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_17",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "resizing",
+          "type": "Resizing",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "resizing_1",
+          "type": "Resizing",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "resizing_2",
+          "type": "Resizing",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "concatenate",
+          "type": "Concatenate",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_16",
+          "type": "Conv2D",
+          "params": 28672,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "batch_normalization_23",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_18",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "resizing_3",
+          "type": "Resizing",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_18",
+          "type": "Conv2D",
+          "params": 8192,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "conv2d_17",
+          "type": "Conv2D",
+          "params": 16384,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "batch_normalization_25",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_24",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_2",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_19",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d_7",
+          "type": "DepthwiseConv2D",
+          "params": 1152,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_26",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_20",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_19",
+          "type": "Conv2D",
+          "params": 16384,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "batch_normalization_27",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_21",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d_8",
+          "type": "DepthwiseConv2D",
+          "params": 1152,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_28",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_22",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_20",
+          "type": "Conv2D",
+          "params": 16384,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "batch_normalization_29",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_23",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_21",
+          "type": "Conv2D",
+          "params": 129,
+          "activation": "sigmoid",
+          "filters": 1
+        },
+        {
+          "name": "resizing_4",
+          "type": "Resizing",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        }
+      ],
+      "variants": {
+        "fp32": {
+          "file": "fast_fp32.tflite",
+          "bytes": 2149928,
+          "sha256": "c5eb8f0e27d71af24c80eec7be0b846aea724477f81462e59a3b228aa416e4ad"
+        },
+        "dynamic": {
+          "file": "fast_dynamic.tflite",
+          "bytes": 648528,
+          "sha256": "eaff268e17c5a0aa50604762bad1126670ecb5fd471dce110c994cf54d636370"
+        },
+        "legacy": {
+          "file": "fast_legacy.tflite",
+          "bytes": 651232,
+          "sha256": "b9c405c4063ba12fa7f35c9c79f52aa39be012a1a6b82022a141b7fc12190b29",
+          "warning": "Original file; checkpoint provenance unverified"
+        }
+      },
+      "bundled_checkpoint": {
+        "file": "checkpoints\\final_model_fast.keras",
+        "bytes": 7045104,
+        "sha256": "3f6b8b9f7dbd1582875d64038a4082d97e2bcd8893413ee1f5181bdc6f5026a3"
+      },
+      "fp32_keras_spotcheck_max_abs": 1.6987323760986328e-06
+    },
+    "enet": {
+      "checkpoint": "final_model_enet.keras",
+      "checkpoint_sha256": "cb42f0d9a26a2423bcee1b24fd2024fccc16b906ef45e2c50d49dd7282ee27f9",
+      "checkpoint_loading": "repository_architecture_plus_hdf5_weights",
+      "checkpoint_bytes": 2545728,
+      "total_params": 152128,
+      "trainable_params": 149696,
+      "nontrainable_params": 2432,
+      "layers": [
+        {
+          "name": "input_1",
+          "type": "InputLayer",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d",
+          "type": "Conv2D",
+          "params": 351,
+          "activation": "linear",
+          "filters": 13
+        },
+        {
+          "name": "max_pooling2d",
+          "type": "MaxPooling2D",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "concatenate",
+          "type": "Concatenate",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "batch_normalization",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_1",
+          "type": "Conv2D",
+          "params": 64,
+          "activation": "linear",
+          "filters": 4
+        },
+        {
+          "name": "batch_normalization_1",
+          "type": "BatchNormalization",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_1",
+          "type": "PReLU",
+          "params": 4,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_2",
+          "type": "Conv2D",
+          "params": 144,
+          "activation": "linear",
+          "filters": 4
+        },
+        {
+          "name": "batch_normalization_2",
+          "type": "BatchNormalization",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_2",
+          "type": "PReLU",
+          "params": 4,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_3",
+          "type": "Conv2D",
+          "params": 256,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "max_pooling2d_1",
+          "type": "MaxPooling2D",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_3",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "lambda",
+          "type": "Lambda",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_3",
+          "type": "PReLU",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_4",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_4",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_4",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_5",
+          "type": "Conv2D",
+          "params": 2304,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_5",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_5",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_6",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_6",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_1",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_1",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_6",
+          "type": "PReLU",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_7",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_7",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_7",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_8",
+          "type": "Conv2D",
+          "params": 2304,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_8",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_8",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_9",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_9",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_2",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_2",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_9",
+          "type": "PReLU",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_10",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_10",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_10",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_11",
+          "type": "Conv2D",
+          "params": 2304,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_11",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_11",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_12",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_12",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_3",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_3",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_12",
+          "type": "PReLU",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_13",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_13",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_13",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_14",
+          "type": "Conv2D",
+          "params": 2304,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_14",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_14",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_15",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_15",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_4",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_4",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_15",
+          "type": "PReLU",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_16",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_16",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_16",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_17",
+          "type": "Conv2D",
+          "params": 2304,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_17",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_17",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_18",
+          "type": "Conv2D",
+          "params": 2048,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "max_pooling2d_2",
+          "type": "MaxPooling2D",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_18",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "lambda_1",
+          "type": "Lambda",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_5",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_5",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_18",
+          "type": "PReLU",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_19",
+          "type": "Conv2D",
+          "params": 4096,
+          "activation": "linear",
+          "filters": 32
+        },
+        {
+          "name": "batch_normalization_19",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_19",
+          "type": "PReLU",
+          "params": 32,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_20",
+          "type": "Conv2D",
+          "params": 9216,
+          "activation": "linear",
+          "filters": 32
+        },
+        {
+          "name": "batch_normalization_20",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_20",
+          "type": "PReLU",
+          "params": 32,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_21",
+          "type": "Conv2D",
+          "params": 4096,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "batch_normalization_21",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_6",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_6",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_21",
+          "type": "PReLU",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_22",
+          "type": "Conv2D",
+          "params": 4096,
+          "activation": "linear",
+          "filters": 32
+        },
+        {
+          "name": "batch_normalization_22",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_22",
+          "type": "PReLU",
+          "params": 32,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_23",
+          "type": "Conv2D",
+          "params": 9216,
+          "activation": "linear",
+          "filters": 32
+        },
+        {
+          "name": "batch_normalization_23",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_23",
+          "type": "PReLU",
+          "params": 32,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_24",
+          "type": "Conv2D",
+          "params": 4096,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "batch_normalization_24",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_7",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_7",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_24",
+          "type": "PReLU",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_transpose",
+          "type": "Conv2DTranspose",
+          "params": 73728,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_25",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_25",
+          "type": "PReLU",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_25",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_26",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_26",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_26",
+          "type": "Conv2D",
+          "params": 2304,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_27",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_27",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_27",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_28",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_8",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_8",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_28",
+          "type": "PReLU",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_transpose_1",
+          "type": "Conv2DTranspose",
+          "params": 9216,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_29",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_29",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_28",
+          "type": "Conv2D",
+          "params": 64,
+          "activation": "linear",
+          "filters": 4
+        },
+        {
+          "name": "batch_normalization_30",
+          "type": "BatchNormalization",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_30",
+          "type": "PReLU",
+          "params": 4,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_29",
+          "type": "Conv2D",
+          "params": 144,
+          "activation": "linear",
+          "filters": 4
+        },
+        {
+          "name": "batch_normalization_31",
+          "type": "BatchNormalization",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_31",
+          "type": "PReLU",
+          "params": 4,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_30",
+          "type": "Conv2D",
+          "params": 64,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_32",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_9",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_9",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_32",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_transpose_2",
+          "type": "Conv2DTranspose",
+          "params": 65,
+          "activation": "sigmoid",
+          "filters": 1
+        }
+      ],
+      "variants": {
+        "fp32": {
+          "file": "enet_fp32.tflite",
+          "bytes": 624412,
+          "sha256": "486f0036041c9326501f60ff10af75bbaf56db8c281f121dedbe20ee7ed364fa"
+        },
+        "dynamic": {
+          "file": "enet_dynamic.tflite",
+          "bytes": 203912,
+          "sha256": "31fcf4f2ecf815bae55b84b043ffd025501d2b67208bcbc63647349030a301af"
+        },
+        "legacy": {
+          "file": "enet_legacy.tflite",
+          "bytes": 208768,
+          "sha256": "d2df4a98989b2e160e888636c726de0e546b025a8593e28e29e312bd56fef53b",
+          "warning": "Original file; checkpoint provenance unverified"
+        }
+      },
+      "bundled_checkpoint": {
+        "file": "checkpoints\\final_model_enet.keras",
+        "bytes": 2545728,
+        "sha256": "cb42f0d9a26a2423bcee1b24fd2024fccc16b906ef45e2c50d49dd7282ee27f9"
+      },
+      "fp32_keras_spotcheck_max_abs": 2.9802322387695312e-06
+    }
+  },
+  "calibration": null
+}

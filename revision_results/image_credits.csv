@@ -1,0 +1,5 @@
+image,figure,source_url,dataset_license
+plum_pocket_disease_google_0028.jpg,01_worst.png,https://www.epicgardening.com/wp-content/uploads/2022/03/Plum-pocket.jpg,CC-BY-NC per PlantSeg Metadata.csv
+raspberry_gray_mold_Bing_0001.jpg,02_median.png,https://www.gardenpatch.co/wp-content/uploads/2022/01/grey-mould.jpg,CC-BY-NC per PlantSeg Metadata.csv
+plum_rust_Bing_0024.jpg,03_best.png,https://s3.dela.media/delamedia/files/https%3A/test.dela.media/_handbook/_to412/328816/rzavchina_slivy_2.webp-optimized.jpeg,CC-BY-NC per PlantSeg Metadata.csv
+grape_downy_mildew_82.jpg,04_largest_drop.png,http://baijiahao.baidu.com/s?id=1703416278589989146&wfr=spider&for=pc,CC-BY-NC per PlantSeg Metadata.csv

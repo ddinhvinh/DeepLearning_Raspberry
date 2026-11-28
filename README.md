@@ -1,8 +1,8 @@
 # Phân vùng bệnh cây trồng trên Raspberry Pi 4
 
-Repository chứa mã nguồn Fast-SCNN và ENet cho phân vùng nhị phân vùng bệnh cây trồng, cùng một quy trình đánh giá TFLite trên Raspberry Pi 4. Nghiên cứu này đánh giá các checkpoint hiện có; không đề xuất kiến trúc mạng mới.
+Dự án so sánh Fast-SCNN và ENet trong bài toán khoanh vùng bệnh trên ảnh cây trồng. Với mỗi ảnh PlantSeg, mô hình tạo một mặt nạ đánh dấu các điểm ảnh dự đoán là vùng bệnh. Nhóm dùng cùng một tập kiểm tra để đo độ khớp giữa mặt nạ dự đoán và nhãn, dung lượng mô hình và thời gian suy luận trên CPU của Raspberry Pi 4.
 
-> **Lưu ý về bản thảo:** `paper.tex` và `references.bib` được giữ nguyên theo yêu cầu. Bản thảo vẫn có số liệu và mô tả cũ; chưa được đồng bộ với lần đánh giá mới. Xem [AMENDMENTS.md](revision_results/AMENDMENTS.md) và [DOI_REVIEW.md](revision_results/DOI_REVIEW.md) trước khi sử dụng nội dung trong bài báo.
+Trong bốn cấu hình đã đo, Fast-SCNN FP32 đạt IoU cao nhất (0,4709) và thời gian suy luận trung bình ngắn nhất (14,48 ms/ảnh). Bản Fast-SCNN dynamic-range giảm 69,83% dung lượng tệp, đạt IoU 0,4705 và mất 17,86 ms/ảnh.
 
 ## Kết quả đánh giá Raspberry Pi 4
 
@@ -19,19 +19,18 @@ Dynamic-range giảm dung lượng file 69.83% với Fast-SCNN và 67.34% với 
 
 Đây là một lần chạy trên một Pi. Thí nghiệm không đo RAM, công suất hay năng lượng, và không xác nhận FPS video hoặc hoạt động camera thời gian thực. Nhiệt độ ghi nhận 54.0°C trước và 76.9°C sau; cờ throttling là 0x0.
 
-CSV, manifest, thông tin môi trường và bốn mẫu trực quan nằm trong [revision_results/](revision_results/). Checkpoint gốc và dữ liệu PlantSeg không được lưu trong Git.
+Bảng số liệu, thông tin môi trường và bốn hình so sánh dự đoán với nhãn nằm trong [thư mục kết quả](revision_results/).
 
 ## Nội dung repository
 
-- models/: mã định nghĩa kiến trúc Fast-SCNN và ENet
+- [models/](models/): mã kiến trúc và checkpoint Keras của Fast-SCNN và ENet
 - splits/: danh sách train/validation/test dùng trong dự án
 - prepare_plantseg_binary.py, tf_dataset.py, train.py: chuẩn bị dữ liệu và mã huấn luyện
 - evaluate.py, infer_image.py, infer_folder.py: đánh giá và suy luận hiện có
 - review_experiment.py: đóng gói test cache/checkpoint và đánh giá paired FP32/dynamic-range
-- paper.tex, references.bib: bản thảo/bibliography gốc được giữ nguyên; tài liệu đề xuất sửa nằm trong revision_results/
 - revision_results/: CSV, JSON và hình của đánh giá mới
 
-Các file checkpoint cần để chạy prepare không được lưu trong Git. Tên mong đợi: models/final_model_fast.keras và models/final_model_enet.keras. Kết quả đã công bố trong revision_results/ chỉ áp dụng cho checkpoint hashes ghi ở manifest.json.
+Lệnh `prepare` đọc hai checkpoint có sẵn trong repo, `models/final_model_fast.keras` và `models/final_model_enet.keras`, rồi xuất các bản TFLite dùng để so sánh. Mã SHA-256 của từng checkpoint và mô hình đã xuất có trong [manifest.json](revision_results/manifest.json).
 
 ## Dataset và giấy phép
 
@@ -52,7 +51,7 @@ Tiền xử lý:
 
 Môi trường export trên máy tính đã dùng Python 3.11.18 và TensorFlow 2.16.2. Pi dùng Debian 13.7, Python 3.13.5, NumPy 2.5.5 và ai-edge-litert 2.4.1. Đây là cấu hình của lần đánh giá này; không phải bằng chứng về môi trường huấn luyện ban đầu.
 
-Trên máy tính, sau khi đặt checkpoint và processed_binary vào các đường dẫn nêu trên:
+Sau bước tiền xử lý, chạy từ thư mục gốc của repo trong PowerShell:
 
     $env:TF_USE_LEGACY_KERAS = "1"
     python review_experiment.py prepare --repo . --data-root processed_binary --bundle revision_bundle_v10
@@ -77,7 +76,7 @@ Script xuất summary.csv, paired_delta.csv, per_image.csv, benchmark.csv, selec
 
 Các lệnh train.py trong repository là cấu hình mã nguồn, không phải log chứng minh checkpoint đã dùng đúng các tham số đó. Log huấn luyện gốc không có trong repository, vì vậy số epoch thực tế, seed, môi trường và phần cứng huấn luyện chưa được xác minh. Không dùng seed 42 của script đánh giá làm seed huấn luyện.
 
-Xem paper.tex và revision_results/README.md để biết phạm vi, định nghĩa metric và các giới hạn của kết quả.
+Xem [hướng dẫn đọc kết quả](revision_results/README.md) để biết cách tính IoU, Dice và độ trễ.
 
 ## Tác giả
 

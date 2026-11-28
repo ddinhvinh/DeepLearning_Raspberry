@@ -1,0 +1,2485 @@
+{
+  "repo_commit": "fee15b80b8e62f3a7b6fadf0c9a5d661281f00ea",
+  "dataset_version_claim": "PlantSeg v7; verify original archive and training logs",
+  "test_split_sha256": "cbc670ce86dc2667b277d1810929e3c4bdb42f6de4102cfaedd6f625f4bcd273",
+  "test_count": 1561,
+  "tensorflow_export": "2.16.2",
+  "keras_export": null,
+  "python_export": "3.11.18 (main, Oct 26 2026, 14:08:50) [MSC v.1944 64 bit (AMD64)]",
+  "preprocess_sha256": "5e9549bd0de631ae3e3ca2afc702ae2d4c74847743e7f83c4be9d9d87784ea2a",
+  "threshold": 0.5,
+  "threshold_rule": "strict >",
+  "models": {
+    "fast": {
+      "checkpoint": "final_model_fast.keras",
+      "checkpoint_sha256": "3f6b8b9f7dbd1582875d64038a4082d97e2bcd8893413ee1f5181bdc6f5026a3",
+      "checkpoint_loading": "full_model",
+      "checkpoint_bytes": 7045104,
+      "total_params": 552113,
+      "trainable_params": 539569,
+      "nontrainable_params": 12544,
+      "layers": [
+        {
+          "name": "input_1",
+          "type": "InputLayer",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d",
+          "type": "Conv2D",
+          "params": 864,
+          "activation": "linear",
+          "filters": 32
+        },
+        {
+          "name": "batch_normalization",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d",
+          "type": "DepthwiseConv2D",
+          "params": 288,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_1",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_1",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_1",
+          "type": "Conv2D",
+          "params": 1536,
+          "activation": "linear",
+          "filters": 48
+        },
+        {
+          "name": "batch_normalization_2",
+          "type": "BatchNormalization",
+          "params": 192,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_2",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d_1",
+          "type": "DepthwiseConv2D",
+          "params": 432,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_3",
+          "type": "BatchNormalization",
+          "params": 192,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_3",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_2",
+          "type": "Conv2D",
+          "params": 3072,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_4",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_4",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_3",
+          "type": "Conv2D",
+          "params": 24576,
+          "activation": "linear",
+          "filters": 384
+        },
+        {
+          "name": "batch_normalization_5",
+          "type": "BatchNormalization",
+          "params": 1536,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_5",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d_2",
+          "type": "DepthwiseConv2D",
+          "params": 3456,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_6",
+          "type": "BatchNormalization",
+          "params": 1536,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_6",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_4",
+          "type": "Conv2D",
+          "params": 24576,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_7",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_5",
+          "type": "Conv2D",
+          "params": 24576,
+          "activation": "linear",
+          "filters": 384
+        },
+        {
+          "name": "batch_normalization_8",
+          "type": "BatchNormalization",
+          "params": 1536,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_7",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d_3",
+          "type": "DepthwiseConv2D",
+          "params": 3456,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_9",
+          "type": "BatchNormalization",
+          "params": 1536,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_8",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_6",
+          "type": "Conv2D",
+          "params": 24576,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_10",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_7",
+          "type": "Conv2D",
+          "params": 24576,
+          "activation": "linear",
+          "filters": 384
+        },
+        {
+          "name": "batch_normalization_11",
+          "type": "BatchNormalization",
+          "params": 1536,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_9",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d_4",
+          "type": "DepthwiseConv2D",
+          "params": 3456,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_12",
+          "type": "BatchNormalization",
+          "params": 1536,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_10",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_8",
+          "type": "Conv2D",
+          "params": 36864,
+          "activation": "linear",
+          "filters": 96
+        },
+        {
+          "name": "batch_normalization_13",
+          "type": "BatchNormalization",
+          "params": 384,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_9",
+          "type": "Conv2D",
+          "params": 55296,
+          "activation": "linear",
+          "filters": 576
+        },
+        {
+          "name": "batch_normalization_14",
+          "type": "BatchNormalization",
+          "params": 2304,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_11",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d_5",
+          "type": "DepthwiseConv2D",
+          "params": 5184,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_15",
+          "type": "BatchNormalization",
+          "params": 2304,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_12",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_10",
+          "type": "Conv2D",
+          "params": 55296,
+          "activation": "linear",
+          "filters": 96
+        },
+        {
+          "name": "batch_normalization_16",
+          "type": "BatchNormalization",
+          "params": 384,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_1",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_11",
+          "type": "Conv2D",
+          "params": 55296,
+          "activation": "linear",
+          "filters": 576
+        },
+        {
+          "name": "batch_normalization_17",
+          "type": "BatchNormalization",
+          "params": 2304,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_13",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d_6",
+          "type": "DepthwiseConv2D",
+          "params": 5184,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_18",
+          "type": "BatchNormalization",
+          "params": 2304,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_14",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_12",
+          "type": "Conv2D",
+          "params": 73728,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "batch_normalization_19",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "average_pooling2d",
+          "type": "AveragePooling2D",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "average_pooling2d_1",
+          "type": "AveragePooling2D",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "average_pooling2d_2",
+          "type": "AveragePooling2D",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_13",
+          "type": "Conv2D",
+          "params": 4096,
+          "activation": "linear",
+          "filters": 32
+        },
+        {
+          "name": "conv2d_14",
+          "type": "Conv2D",
+          "params": 4096,
+          "activation": "linear",
+          "filters": 32
+        },
+        {
+          "name": "conv2d_15",
+          "type": "Conv2D",
+          "params": 4096,
+          "activation": "linear",
+          "filters": 32
+        },
+        {
+          "name": "batch_normalization_20",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_21",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_22",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_15",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_16",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_17",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "resizing",
+          "type": "Resizing",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "resizing_1",
+          "type": "Resizing",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "resizing_2",
+          "type": "Resizing",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "concatenate",
+          "type": "Concatenate",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_16",
+          "type": "Conv2D",
+          "params": 28672,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "batch_normalization_23",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_18",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "resizing_3",
+          "type": "Resizing",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_18",
+          "type": "Conv2D",
+          "params": 8192,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "conv2d_17",
+          "type": "Conv2D",
+          "params": 16384,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "batch_normalization_25",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_24",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_2",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_19",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d_7",
+          "type": "DepthwiseConv2D",
+          "params": 1152,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_26",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_20",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_19",
+          "type": "Conv2D",
+          "params": 16384,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "batch_normalization_27",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_21",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "depthwise_conv2d_8",
+          "type": "DepthwiseConv2D",
+          "params": 1152,
+          "activation": "linear",
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_28",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_22",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_20",
+          "type": "Conv2D",
+          "params": 16384,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "batch_normalization_29",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "re_lu_23",
+          "type": "ReLU",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_21",
+          "type": "Conv2D",
+          "params": 129,
+          "activation": "sigmoid",
+          "filters": 1
+        },
+        {
+          "name": "resizing_4",
+          "type": "Resizing",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        }
+      ],
+      "variants": {
+        "fp32": {
+          "file": "fast_fp32.tflite",
+          "bytes": 2149928,
+          "sha256": "c5eb8f0e27d71af24c80eec7be0b846aea724477f81462e59a3b228aa416e4ad"
+        },
+        "dynamic": {
+          "file": "fast_dynamic.tflite",
+          "bytes": 648528,
+          "sha256": "eaff268e17c5a0aa50604762bad1126670ecb5fd471dce110c994cf54d636370"
+        },
+        "legacy": {
+          "file": "fast_legacy.tflite",
+          "bytes": 651232,
+          "sha256": "b9c405c4063ba12fa7f35c9c79f52aa39be012a1a6b82022a141b7fc12190b29",
+          "warning": "Original file; checkpoint provenance unverified"
+        },
+        "full_int8": {
+          "file": "fast_full_int8.tflite",
+          "bytes": 722408,
+          "sha256": "2a9901cc84a2ddad9d68f0422920eb50f9f4354ec004624fb313f69b2e753f4d"
+        }
+      },
+      "bundled_checkpoint": {
+        "file": "checkpoints\\final_model_fast.keras",
+        "bytes": 7045104,
+        "sha256": "3f6b8b9f7dbd1582875d64038a4082d97e2bcd8893413ee1f5181bdc6f5026a3"
+      },
+      "fp32_keras_spotcheck_max_abs": 1.6987323760986328e-06
+    },
+    "enet": {
+      "checkpoint": "final_model_enet.keras",
+      "checkpoint_sha256": "cb42f0d9a26a2423bcee1b24fd2024fccc16b906ef45e2c50d49dd7282ee27f9",
+      "checkpoint_loading": "repository_architecture_plus_hdf5_weights",
+      "checkpoint_bytes": 2545728,
+      "total_params": 152128,
+      "trainable_params": 149696,
+      "nontrainable_params": 2432,
+      "layers": [
+        {
+          "name": "input_1",
+          "type": "InputLayer",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d",
+          "type": "Conv2D",
+          "params": 351,
+          "activation": "linear",
+          "filters": 13
+        },
+        {
+          "name": "max_pooling2d",
+          "type": "MaxPooling2D",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "concatenate",
+          "type": "Concatenate",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "batch_normalization",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_1",
+          "type": "Conv2D",
+          "params": 64,
+          "activation": "linear",
+          "filters": 4
+        },
+        {
+          "name": "batch_normalization_1",
+          "type": "BatchNormalization",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_1",
+          "type": "PReLU",
+          "params": 4,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_2",
+          "type": "Conv2D",
+          "params": 144,
+          "activation": "linear",
+          "filters": 4
+        },
+        {
+          "name": "batch_normalization_2",
+          "type": "BatchNormalization",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_2",
+          "type": "PReLU",
+          "params": 4,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_3",
+          "type": "Conv2D",
+          "params": 256,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "max_pooling2d_1",
+          "type": "MaxPooling2D",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_3",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "lambda",
+          "type": "Lambda",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_3",
+          "type": "PReLU",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_4",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_4",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_4",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_5",
+          "type": "Conv2D",
+          "params": 2304,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_5",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_5",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_6",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_6",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_1",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_1",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_6",
+          "type": "PReLU",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_7",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_7",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_7",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_8",
+          "type": "Conv2D",
+          "params": 2304,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_8",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_8",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_9",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_9",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_2",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_2",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_9",
+          "type": "PReLU",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_10",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_10",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_10",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_11",
+          "type": "Conv2D",
+          "params": 2304,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_11",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_11",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_12",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_12",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_3",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_3",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_12",
+          "type": "PReLU",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_13",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_13",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_13",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_14",
+          "type": "Conv2D",
+          "params": 2304,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_14",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_14",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_15",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_15",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_4",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_4",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_15",
+          "type": "PReLU",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_16",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_16",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_16",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_17",
+          "type": "Conv2D",
+          "params": 2304,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_17",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_17",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_18",
+          "type": "Conv2D",
+          "params": 2048,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "max_pooling2d_2",
+          "type": "MaxPooling2D",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "batch_normalization_18",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "lambda_1",
+          "type": "Lambda",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_5",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_5",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_18",
+          "type": "PReLU",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_19",
+          "type": "Conv2D",
+          "params": 4096,
+          "activation": "linear",
+          "filters": 32
+        },
+        {
+          "name": "batch_normalization_19",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_19",
+          "type": "PReLU",
+          "params": 32,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_20",
+          "type": "Conv2D",
+          "params": 9216,
+          "activation": "linear",
+          "filters": 32
+        },
+        {
+          "name": "batch_normalization_20",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_20",
+          "type": "PReLU",
+          "params": 32,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_21",
+          "type": "Conv2D",
+          "params": 4096,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "batch_normalization_21",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_6",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_6",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_21",
+          "type": "PReLU",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_22",
+          "type": "Conv2D",
+          "params": 4096,
+          "activation": "linear",
+          "filters": 32
+        },
+        {
+          "name": "batch_normalization_22",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_22",
+          "type": "PReLU",
+          "params": 32,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_23",
+          "type": "Conv2D",
+          "params": 9216,
+          "activation": "linear",
+          "filters": 32
+        },
+        {
+          "name": "batch_normalization_23",
+          "type": "BatchNormalization",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_23",
+          "type": "PReLU",
+          "params": 32,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_24",
+          "type": "Conv2D",
+          "params": 4096,
+          "activation": "linear",
+          "filters": 128
+        },
+        {
+          "name": "batch_normalization_24",
+          "type": "BatchNormalization",
+          "params": 512,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_7",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_7",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_24",
+          "type": "PReLU",
+          "params": 128,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_transpose",
+          "type": "Conv2DTranspose",
+          "params": 73728,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_25",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_25",
+          "type": "PReLU",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_25",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_26",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_26",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_26",
+          "type": "Conv2D",
+          "params": 2304,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_27",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_27",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_27",
+          "type": "Conv2D",
+          "params": 1024,
+          "activation": "linear",
+          "filters": 64
+        },
+        {
+          "name": "batch_normalization_28",
+          "type": "BatchNormalization",
+          "params": 256,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_8",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_8",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_28",
+          "type": "PReLU",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_transpose_1",
+          "type": "Conv2DTranspose",
+          "params": 9216,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_29",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_29",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_28",
+          "type": "Conv2D",
+          "params": 64,
+          "activation": "linear",
+          "filters": 4
+        },
+        {
+          "name": "batch_normalization_30",
+          "type": "BatchNormalization",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_30",
+          "type": "PReLU",
+          "params": 4,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_29",
+          "type": "Conv2D",
+          "params": 144,
+          "activation": "linear",
+          "filters": 4
+        },
+        {
+          "name": "batch_normalization_31",
+          "type": "BatchNormalization",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_31",
+          "type": "PReLU",
+          "params": 4,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_30",
+          "type": "Conv2D",
+          "params": 64,
+          "activation": "linear",
+          "filters": 16
+        },
+        {
+          "name": "batch_normalization_32",
+          "type": "BatchNormalization",
+          "params": 64,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "dropout_9",
+          "type": "Dropout",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "add_9",
+          "type": "Add",
+          "params": 0,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "p_re_lu_32",
+          "type": "PReLU",
+          "params": 16,
+          "activation": null,
+          "filters": null
+        },
+        {
+          "name": "conv2d_transpose_2",
+          "type": "Conv2DTranspose",
+          "params": 65,
+          "activation": "sigmoid",
+          "filters": 1
+        }
+      ],
+      "variants": {
+        "fp32": {
+          "file": "enet_fp32.tflite",
+          "bytes": 624412,
+          "sha256": "486f0036041c9326501f60ff10af75bbaf56db8c281f121dedbe20ee7ed364fa"
+        },
+        "dynamic": {
+          "file": "enet_dynamic.tflite",
+          "bytes": 203912,
+          "sha256": "31fcf4f2ecf815bae55b84b043ffd025501d2b67208bcbc63647349030a301af"
+        },
+        "legacy": {
+          "file": "enet_legacy.tflite",
+          "bytes": 208768,
+          "sha256": "d2df4a98989b2e160e888636c726de0e546b025a8593e28e29e312bd56fef53b",
+          "warning": "Original file; checkpoint provenance unverified"
+        },
+        "full_int8": {
+          "file": "enet_full_int8.tflite",
+          "bytes": 217392,
+          "sha256": "23be15b2abbd4b1be86ff0d7c895ba01363c1df86937170328a35a27c6ef7e94"
+        }
+      },
+      "bundled_checkpoint": {
+        "file": "checkpoints\\final_model_enet.keras",
+        "bytes": 2545728,
+        "sha256": "cb42f0d9a26a2423bcee1b24fd2024fccc16b906ef45e2c50d49dd7282ee27f9"
+      },
+      "fp32_keras_spotcheck_max_abs": 2.9802322387695312e-06
+    }
+  },
+  "calibration": {
+    "seed": 42,
+    "train_only": true,
+    "images": [
+      {
+        "name": "zucchini_powdery_mildew_Bing_0000.jpg",
+        "sha256": "7095e6bd907b36ed3b9b8d0d90caefe19dfca21093b33c469ed8598f0c2d739e"
+      },
+      {
+        "name": "broccoli_downy_mildew_google_0269.jpg",
+        "sha256": "de1a56141fd096c2d9437fdd64b660491c434284502a0e6aa03045f815edce02"
+      },
+      {
+        "name": "apple_scab_google_0021.jpg",
+        "sha256": "a977b93e58684ef39d7c010a17f9af0b6fc9f182eb4a93fddb3f3c5c6315a11c"
+      },
+      {
+        "name": "eggplant_phomopsis_fruit_rot_Bing_0001.jpg",
+        "sha256": "36d7801d0b00e13075fe8ec9d7c99d4417364a2e94f38e92755dd60280f79192"
+      },
+      {
+        "name": "cucumber_angular_leaf_spot_25.jpg",
+        "sha256": "62301a72adfa7d7f5faf2e9e5a2e6b24a9f7a43baf128638253145da1465ca9e"
+      },
+      {
+        "name": "corn_rust_google_0026.jpg",
+        "sha256": "880669c2ab1fcd408d757486c9c6f061630c52c701dd1f9dc9d0c6262d4d1788"
+      },
+      {
+        "name": "cauliflower_bacterial_soft_rot_Bing_0000.jpg",
+        "sha256": "d0c03d2b9c8a68a249bd9e947c18d01e243638202bd95767002bcb3f182a1eb5"
+      },
+      {
+        "name": "blueberry_scorch_Bing_0007.jpg",
+        "sha256": "c409d71580f808db627b1f640a965fb3c10556a4c47c0748b87c920fbfc5ac63"
+      },
+      {
+        "name": "wheat_head_scab_Baidu_0192.jpg",
+        "sha256": "59665ec56a977fd034419962b50432114c5c64cb91e1df7abb431718d968b96b"
+      },
+      {
+        "name": "bell_pepper_blossom_end_rot_Bing_0141.jpg",
+        "sha256": "cdad27ffd1f07008fe1f908b377ed7cf778eb85c3779f7a9338d11f0098d584c"
+      },
+      {
+        "name": "wheat_powdery_mildew_Bing_0102.jpg",
+        "sha256": "05f7570bde28fe4a5b604ee8f672b391943205b6ad52c97b7e7e2441e3ee751f"
+      },
+      {
+        "name": "soybean_downy_mildew_Bing_0151.jpg",
+        "sha256": "fc62079459f8a693cac8c345761e56e2ec455f5aa92600874b2e4187cc466e1f"
+      },
+      {
+        "name": "apple_scab_google_0223.jpg",
+        "sha256": "524daa81100ed880ec366a8bc34edd974cd322db042bf48ea8f2088194bd0fd4"
+      },
+      {
+        "name": "apple_scab_google_0174.jpg",
+        "sha256": "45a86f9a6e3b518e074e1916503ed685e085c8ea6e1dc90584bf65e527d51159"
+      },
+      {
+        "name": "blueberry_anthracnose_Bing_0018.jpg",
+        "sha256": "dff8adc302cf3537fe84e4b79858a7234868d52fccae122634835ee9acf61e07"
+      },
+      {
+        "name": "corn_rust_20.jpg",
+        "sha256": "7ca76ade3b5eb537e8a805c65731545c0b15d37e8d1e8ef92b64a1c36e9ccb6f"
+      },
+      {
+        "name": "corn_smut_google_0068.jpg",
+        "sha256": "277a7fcbd76239a6e796ae35e1d17303cf78db0ed608de850e31e98456b0ed58"
+      },
+      {
+        "name": "tomato_late_blight_google_0015.jpg",
+        "sha256": "d92cc5db4be3272a33bfc14829737d84a3411be375c79b33e312cd6e8531d76c"
+      },
+      {
+        "name": "wheat_septoria_blotch_blotch (89).jpg",
+        "sha256": "315045b6a4d851ec10c5fa0191eac7df8e522d6029ee3e9b18878ca33734a587"
+      },
+      {
+        "name": "apple_scab_google_0082.jpg",
+        "sha256": "77eea4f573f48ee830362e6f9f68bd2299372b1207df85d2cd6fcf27d0f00083"
+      },
+      {
+        "name": "wheat_leaf_rust_Baidu_0032.jpg",
+        "sha256": "81562b1cda53e725e3e2ad868eaa5b8f90ade47c400f6d1962e63e091416dce3"
+      },
+      {
+        "name": "coffee_leaf_rust_google_0037.jpg",
+        "sha256": "5d91ea4caabacdb8980364481c09cd75d09f2f41be56c9973c5b4bc7d968b919"
+      },
+      {
+        "name": "zucchini_powdery_mildew_Google_0358.jpg",
+        "sha256": "44b9b4e694b7d459666baf8febc570e1f2adcd882707bfdea8171f33070e2d82"
+      },
+      {
+        "name": "wheat_head_scab_Baidu_0176.jpg",
+        "sha256": "306ebb2b6ed184332d76628560d082658013dfe388147141131f68bb7c9a0ccc"
+      },
+      {
+        "name": "soybean_downy_mildew_Bing_0025.jpg",
+        "sha256": "1eb9cf74eda9fb05d8e40274f6e7c85d15bcdbcc7e54d0072d06fd761df65350"
+      },
+      {
+        "name": "corn_rust_59.jpg",
+        "sha256": "bfa04653215c4d7acdefe5b3b3296ca7fb678ed43ea2dee03e3535b9f72369e3"
+      },
+      {
+        "name": "soybean_rust_Bing_0154.jpg",
+        "sha256": "5f72a593a0e85ce9df167460c870d7c29c824a1581fc58e4b176b2674d49c70e"
+      },
+      {
+        "name": "wheat_powdery_mildew_Bing_0059.jpg",
+        "sha256": "535a0b1f33a78a63b7c708c78a0a4eb1caac572ad3612a83ce242e8c73c279d8"
+      },
+      {
+        "name": "eggplant_phytophthora_blight_Bing_0009.jpg",
+        "sha256": "88e93f57f19b40a520cf3df8203f084aaf1f9e0e906e4762f9aa75c3feef8ffb"
+      },
+      {
+        "name": "apple_mosaic_virus_29.jpg",
+        "sha256": "13724ecd8a28755d428b89d677b03757ff00cfdaeecd152e838958fbdc866216"
+      },
+      {
+        "name": "citrus_canker_241.jpg",
+        "sha256": "15545663472a67dced7933e2e74d1b21d0660239f482bee31bf581bc5724c6c9"
+      },
+      {
+        "name": "soybean_downy_mildew_Google_0009.jpg",
+        "sha256": "98d97b6365da750108f8de03d29c842f4a2ae60f29cc98e868b2c087db8f304e"
+      },
+      {
+        "name": "maple_tar_spot_google_0010.jpg",
+        "sha256": "42d55c64e3cbf056df43b3730f955d016ef8ae47c127c17821d7cbece0189a34"
+      },
+      {
+        "name": "eggplant_phytophthora_blight_Bing_0006.jpg",
+        "sha256": "df77bedbaa7ed617ab8571f8b6a9492b8a2055ea23ad754c7e5b5f3bdd7a52ec"
+      },
+      {
+        "name": "citrus_canker_170.jpg",
+        "sha256": "306e922b0e77cd3d0ea8fa79062d12071780e50be507c33d366f17168db8128c"
+      },
+      {
+        "name": "corn_northern_leaf_blight_google_0038.jpg",
+        "sha256": "734d4bcf1d310f906598b5a52130fe351cb9b3ee27c525f046cc383986c7b31b"
+      },
+      {
+        "name": "lettuce_downy_mildew_google_0002.jpg",
+        "sha256": "04de390329a57bcf5f6552b8163d8447e93ce6d0926b7a0edda284c308dbc823"
+      },
+      {
+        "name": "blueberry_scorch_Bing_0003.jpg",
+        "sha256": "6bae662fc2a2e49aa63ad034b31b80546c6663af4e32762eb67035573e49eb47"
+      },
+      {
+        "name": "bell_pepper_powdery_mildew_Google_0280.jpg",
+        "sha256": "cba658437ce93998664d778f2426ecccb0802fad47a1ca7565f237044bbee727"
+      },
+      {
+        "name": "potato_early_blight_45.jpg",
+        "sha256": "15cd8d8740d3eda2d88a5202b4250a8119e6d477a91e954948022e1ea83634ca"
+      },
+      {
+        "name": "blueberry_botrytis_blight_Google_0087.jpg",
+        "sha256": "a603df508391112c02d0ed3823d39d8fb6be7b82c14a36d8549a3c67606f2e0e"
+      },
+      {
+        "name": "peach_leaf_curl_google_0087.jpg",
+        "sha256": "931fa2a7e32ffe20705d3fc08bdeea3ed38b78edd61490942d23c6c235ac78c7"
+      },
+      {
+        "name": "maple_tar_spot_google_0183.jpg",
+        "sha256": "130053c87c6f27d16581789a8d395c137727e68e262c3a30a2d1ac869758ef9a"
+      },
+      {
+        "name": "wheat_septoria_blotch_Google_0280.jpg",
+        "sha256": "2932124023c0b3f42fbf162b5af0fa5085179320623e98bc5ff47f6fefb4952c"
+      },
+      {
+        "name": "cucumber_powdery_mildew_233.jpg",
+        "sha256": "53cfd57f727a8ed5c793f6c758510ab2073f6b2a5e7a71739994e35eca82bd2e"
+      },
+      {
+        "name": "banana_black_leaf_streak_banana black sigatoka (6).jpg",
+        "sha256": "bd955ca92c8718cc439a094749d57f6181d35080b5532d4d440a9c5ebdd8d6f9"
+      },
+      {
+        "name": "squash_powdery_mildew_google_0134.jpg",
+        "sha256": "72c5167dafa2566d91358dfd8214e6899e16d26ad790edb1de6a7a2ef860fc52"
+      },
+      {
+        "name": "wheat_bacterial_leaf_streak_(black_chaff)_Bing_0003.jpg",
+        "sha256": "ff00ed57e1ed4583d2a53a2cf6e5c2d72ceb23cc191318fce92c8d638390464a"
+      },
+      {
+        "name": "cabbage_downy_mildew_Bing_0093.jpg",
+        "sha256": "5b07fa22eeeb0a90c7dae31a1313d6f4cdfcef7ea6ee7de52d354a7277f0fc83"
+      },
+      {
+        "name": "potato_early_blight_100.jpg",
+        "sha256": "bd539d3ed39a47b0d3c04df31fd09126f5bac944344ae1d60dee286e99248ef1"
+      },
+      {
+        "name": "bell_pepper_bacterial_spot_Bing_0001.jpg",
+        "sha256": "af64aea43dba5e46e71d0a60ef23e7fa06e0b14b51eb0c1aa23a636427c53eaa"
+      },
+      {
+        "name": "wheat_head_scab_Bing_0014.jpg",
+        "sha256": "1eedeb978ce4fcbad8b6d0fabeb15f33b9d8cd2359929cebcf102e50dc1faa25"
+      },
+      {
+        "name": "ginger_leaf_spot_29.jpg",
+        "sha256": "3d0d35d219d322bb073a5e7276112a7089d9b513d52b1774c1ebdd48bc4c315f"
+      },
+      {
+        "name": "wheat_stripe_rust_Bing_0264.jpg",
+        "sha256": "67d08d3174f29458c02e710e3dd72181b683f9bd0210ea7fde47c35b9bd9a4d5"
+      },
+      {
+        "name": "wheat_stripe_rust_Baidu_0262.jpg",
+        "sha256": "57b4e4b4699bdfd84e8ca4973aee981838c38916328ec805379f19b171645fce"
+      },
+      {
+        "name": "peach_leaf_curl_google_0160.jpg",
+        "sha256": "4a9d012e42f10eab51aff59c4f3018e9b3c613b5630fe016cdbe9265ed8bf1f6"
+      },
+      {
+        "name": "wheat_loose_smut_Google_0040.jpg",
+        "sha256": "b13cabba00c661cd5f8d281d3645540cd66e4146170b7872ecde4ad1c139723f"
+      },
+      {
+        "name": "coffee_berry_blotch_Bing_0190.jpg",
+        "sha256": "b28a1b83228cda0ae65a1eca7c96212fc2781663ecfd50e430eeacfecb972aae"
+      },
+      {
+        "name": "bean_halo_blight_google_0306.jpg",
+        "sha256": "231036a40acd081ee1447f797e89eb3094ce3eb065e821e1399a375ccc7e56d0"
+      },
+      {
+        "name": "banana_black_leaf_streak_Bing_0026.jpg",
+        "sha256": "9f744664e14d44e886e15aa0d4f109262cf2b97063d5c42a2e576ec0a279a882"
+      },
+      {
+        "name": "corn_rust_google_0181.jpg",
+        "sha256": "cc8cccb3466547cff235176909ce15fb5f0f6735e8dcab0bea40854b55088eb6"
+      },
+      {
+        "name": "garlic_rust_34.jpg",
+        "sha256": "aee48660b60f0136f79edd441cbdce02a5bcdb3537d576870163881d3781c8d9"
+      },
+      {
+        "name": "bell_pepper_bacterial_spot_Bing_0045.jpg",
+        "sha256": "9e704a1d489ca94a6db067436743553162728d28d467c0d4de4b2da648b4a0bf"
+      },
+      {
+        "name": "corn_smut_google_0074.jpg",
+        "sha256": "bde922995f70082b5fb7818e0ebe1c800e5ba13467f018980421ef1106672ba4"
+      },
+      {
+        "name": "blueberry_rust_google_0045.jpg",
+        "sha256": "9b38007cb648e825b358127843675887b7bb96a50b6a759a92f282525f41257d"
+      },
+      {
+        "name": "potato_early_blight_5.jpg",
+        "sha256": "ef6e7ca25e643b6be91d9aa872173cd22de8aac7625f6fecba9fffba3d51b17d"
+      },
+      {
+        "name": "eggplant_phytophthora_blight_Bing_0008.jpg",
+        "sha256": "9c953db5b9fb470a3708d9daab18f79b87d50e90b52da3a5f59152f07de34d07"
+      },
+      {
+        "name": "squash_powdery_mildew_40.jpg",
+        "sha256": "7703c883042c1da5be84617605de0f29a6523bdf7fa7603a499dcf6c5d3e3a6b"
+      },
+      {
+        "name": "zucchini_bacterial_wilt_Google_0031.jpg",
+        "sha256": "0c21b0e91e143d6ded139f181be65c2303f3194f730f7ce9d44a150a4e42ecfc"
+      },
+      {
+        "name": "peach_scab_Bing_0036.jpg",
+        "sha256": "6f7d86907a96e605fcca8bbc0cd4d938ac6737f44af2c9177069c8d0d6f0412e"
+      },
+      {
+        "name": "citrus_canker_295.jpg",
+        "sha256": "f52643d049276b92cdfe4a6969ab569a060f51126f5ce484d4690e26c3a3f24a"
+      },
+      {
+        "name": "plum_brown_rot_Bing_0070.jpg",
+        "sha256": "b83031db29008b46b27a51a5a291a6b00d0994216d4ae30bb36a56444e21c0c5"
+      },
+      {
+        "name": "peach_leaf_curl_41.jpg",
+        "sha256": "2753b1cf42a8a4299fcfff413c2331c803c9e02177676204a7eda49488d55790"
+      },
+      {
+        "name": "corn_gray_leaf_spot_google_0157.jpg",
+        "sha256": "13393e957aae132d44da15f12854314f5f06e4b7ad766a3a16012798890612f8"
+      },
+      {
+        "name": "cucumber_powdery_mildew_67.jpg",
+        "sha256": "8cd7a53c57b791cee853806137d9a90b83092e9bf8cd1c5cc10ddded59fecf54"
+      },
+      {
+        "name": "zucchini_powdery_mildew_Google_0019.jpg",
+        "sha256": "1ec41da09da046b92cac3c10e643982ecfd8412c79fd78c36d0f9b3f79f52eab"
+      },
+      {
+        "name": "bean_mosaic_virus_google_0040.jpg",
+        "sha256": "c2bfa242249e0b421e3f552875d4abd79ea69e998b57458a6c072861fc9de426"
+      },
+      {
+        "name": "wheat_stem_rust_Bing_0190.jpg",
+        "sha256": "9b80bafbc5ea59fb243ee7032d9d5f4a7d63c04c9d80db0fcd370fd07094adb1"
+      },
+      {
+        "name": "zucchini_bacterial_wilt_Bing_0191.jpg",
+        "sha256": "2f052cc86c8d8350825c6edb67b612f4ca5c26cc1f433b22f2031e3b69722f6c"
+      },
+      {
+        "name": "citrus_canker_46.jpg",
+        "sha256": "b42a73c1d5d4f878645e199c8acd83dc30408d5872c1511ce80f15026c493f12"
+      },
+      {
+        "name": "tomato_yellow_leaf_curl_virus_google_0147.jpg",
+        "sha256": "a7f06d0958b78e9e8acaedb88652edf00e11fa5b657c8cf39225da03279ef3f2"
+      },
+      {
+        "name": "cucumber_angular_leaf_spot_246.jpg",
+        "sha256": "58187d4d64f702a17f4da1dad94335457c36f9a5279a1b8819f75336745a2338"
+      },
+      {
+        "name": "citrus_canker_304.jpg",
+        "sha256": "a3623dc031a5f02869101ea5c83930511d69c122b3380f689a44691563dd8591"
+      },
+      {
+        "name": "squash_powdery_mildew_google_0410.jpg",
+        "sha256": "6d3e8cfc95e85e919350932a66cb7d502c2b8deecc486be18591051f6f111ad1"
+      },
+      {
+        "name": "potato_early_blight_31.jpg",
+        "sha256": "bd539d3ed39a47b0d3c04df31fd09126f5bac944344ae1d60dee286e99248ef1"
+      },
+      {
+        "name": "cucumber_powdery_mildew_google_0068.jpg",
+        "sha256": "1a2588221846eea77332f89f93f168fc5be753438145c98063372b6d97f5d812"
+      },
+      {
+        "name": "zucchini_powdery_mildew_Bing_0011.jpg",
+        "sha256": "7a3922b0267ff550cd756a05a607d3490d3b0204fda74b4afa044341a94ad3ae"
+      },
+      {
+        "name": "wheat_head_scab_Bing_0248.jpg",
+        "sha256": "93036f2bb68e3e3f8d7a909e9e4f379e6814f0b391a6843372ac343dfae50144"
+      },
+      {
+        "name": "corn_rust_5.jpg",
+        "sha256": "cb79583944a8f4d3e79e068373b9473f2b69cd9d13d9ff85bbc65119852c1a16"
+      },
+      {
+        "name": "grape_downy_mildew_google_0379.jpg",
+        "sha256": "0e4bb2c1829b2492a58748a424fc7e9e122bade057d0e7cb0ff3aa3d9a7d22d5"
+      },
+      {
+        "name": "banana_cigar_end_rot_Google_0009.jpg",
+        "sha256": "9e1821b0fca33541e04ef2f1d3f27da611ce3008bf69c78edce602e74e523cb9"
+      },
+      {
+        "name": "corn_smut_185.jpg",
+        "sha256": "b15413e9bdcea63777e1441214e372f2dd8ed32c9759659edc01fc4faad512a6"
+      },
+      {
+        "name": "apple_scab_google_0254.jpg",
+        "sha256": "d49fcdae8ae5b36ca72fedc6ae46d88546b4c05608125aad90fc8ea197e9f58d"
+      },
+      {
+        "name": "grape_downy_mildew_68.jpg",
+        "sha256": "aa54719a0213b1417060ff294dbee54be8e5edb80a3199c3239215af3651010a"
+      },
+      {
+        "name": "rice_blast_google_0021.jpg",
+        "sha256": "014e1bd256440f6879e6ba8c164cfbc860ae5c5b71daaaab05f16c8ba33d426b"
+      },
+      {
+        "name": "cucumber_powdery_mildew_9.jpg",
+        "sha256": "86c27b677f0a293b7649c6946267622efa954dab5aee0d076e057d7f48ed8166"
+      },
+      {
+        "name": "basil_downy_mildew_google_0146.jpg",
+        "sha256": "15c516980ad9f2ecaee34d3486cf668e041ba9a42ae804d652f84e0f84fdd64a"
+      },
+      {
+        "name": "corn_northern_leaf_blight_19.jpg",
+        "sha256": "4176fdb8323baabe1be494353e35a8e7c1b207c71dacaf1f81ffb5a95cadfa27"
+      },
+      {
+        "name": "wheat_loose_smut_Baidu_0002.jpg",
+        "sha256": "723377e9ef08958327014f8c5286f2c205c8a2805a957e8cbf308b68a9fe95a5"
+      },
+      {
+        "name": "grape_downy_mildew_50.jpg",
+        "sha256": "a6cc15278d47215523b196a0d85f96512c241f3484645ff93084c37e15d4bcca"
+      },
+      {
+        "name": "corn_northern_leaf_blight_48.jpg",
+        "sha256": "46a6c1b0695685bf6eda858a683f64d60a612f2d5f898919b4666a52c99620f8"
+      },
+      {
+        "name": "tomato_late_blight_130.jpg",
+        "sha256": "0e8468692777bc53eecdf9c8d0d328c4f43d3e8a6eaeafeaa39bff7d86bd71af"
+      },
+      {
+        "name": "raspberry_leaf_spot_Google_0215.jpg",
+        "sha256": "5691f17b346eddf84ef70ebe48b7dfce158387318dba5b71754147b92b465469"
+      },
+      {
+        "name": "zucchini_powdery_mildew_Bing_0113.jpg",
+        "sha256": "16d9800de052cf40465890d3894713e5a309e44e1331096121d6ce3814a6b945"
+      },
+      {
+        "name": "squash_powdery_mildew_google_0104.jpg",
+        "sha256": "c87c6505aa48a28b401bec4eaec9052dc78aaf3f62c67541141bf7e56eb3a596"
+      },
+      {
+        "name": "celery_early_blight_25.jpg",
+        "sha256": "d71dd941dba37d43d432c0613403193f47d89068161455be18995b9a4ddd185d"
+      },
+      {
+        "name": "cucumber_powdery_mildew_36.jpg",
+        "sha256": "51c716d277db9aed799bc7fe6feec15fcfdcd6469b1f351c845949c0f477f2b3"
+      },
+      {
+        "name": "cucumber_angular_leaf_spot_35.jpg",
+        "sha256": "ee4ba7ca34317d7e6d0702d30fbe39101cc76ec24a201257e7ce86391ba481a8"
+      },
+      {
+        "name": "wheat_leaf_rust_Baidu_0080.jpg",
+        "sha256": "31bb3e212b8b35adc6f5303a42c5d4a4c93dab0c440e7295bf6b4415e24be5ed"
+      },
+      {
+        "name": "wheat_bacterial_leaf_streak_(black_chaff)_Google_0037.jpg",
+        "sha256": "0d3f117d32f12a3daedf1f128f03afc4c6fb58e433b6f2e527dd929f2341fb59"
+      },
+      {
+        "name": "cucumber_powdery_mildew_19.jpg",
+        "sha256": "7d6e310155d0858baedd868758b462300a8b435c780365edfe21518189e74d19"
+      },
+      {
+        "name": "wheat_powdery_mildew_Baidu_0194.jpg",
+        "sha256": "914c1e9d29bce2a55a78b881e7bc3d797f4066022018ff3e545513d392baff0c"
+      },
+      {
+        "name": "soybean_frog_eye_leaf_spot_Bing_0077.jpg",
+        "sha256": "cc6c9a66873403cb566a702c1e9ca8f89494d5627182ca07326b9f968f4252ad"
+      },
+      {
+        "name": "wheat_powdery_mildew_Baidu_0180.jpg",
+        "sha256": "959ed74934cf0c1e329d9ace85b865bc7c9de2ca314471650d6650a1215ec115"
+      },
+      {
+        "name": "rice_blast_52.jpg",
+        "sha256": "888499274a5b2b0294e1fe137a1c5850bc72cc4815b36d55d7b616caf1eff9ac"
+      },
+      {
+        "name": "peach_leaf_curl_google_0191.jpg",
+        "sha256": "39c7ea07a59a8d5b417066e081c0fe476f21d14b4ae8a47c9e1069305885bcfc"
+      },
+      {
+        "name": "corn_rust_40.jpg",
+        "sha256": "7ad1f1f201669618f89232f168365abb6c81303f52444226409dce56ddc643d8"
+      },
+      {
+        "name": "cauliflower_alternaria_leaf_spot_google_0091.jpg",
+        "sha256": "ee837c047d6fe06fbf965201b6722ae5c5633ce6f24987ea4fb78bb3d329cd4e"
+      },
+      {
+        "name": "tomato_leaf_mold_152.jpg",
+        "sha256": "8cdb75ef256d78ba36cd727a84b357736ad9722cde989a3fd0630042c939bf1f"
+      },
+      {
+        "name": "tomato_early_blight_google_0076.jpg",
+        "sha256": "27effa7855bde9aa6247729dc03b47b7decf191dcad03070382930337a977730"
+      },
+      {
+        "name": "bell_pepper_frogeye_leaf_spot_Bing_0183.jpg",
+        "sha256": "41032a96abd98570a23201062c1357a1ea3a9b4da3ca6d14e3040e2ae627afbb"
+      },
+      {
+        "name": "banana_black_leaf_streak_Bing_0383.jpg",
+        "sha256": "b0a1a16dbeb940ec3adda9c0d41a91da2a4f9e3a3d0b266ad659d4bf8a9973be"
+      },
+      {
+        "name": "broccoli_downy_mildew_2.jpg",
+        "sha256": "d6c2ca7ea3540814a679e694191040ba323c0c0177b8dd641ba85a4ebb0082e5"
+      },
+      {
+        "name": "citrus_canker_118.jpg",
+        "sha256": "8204365c075792785341be4e05513f9a198a0966fdc7751bf4ffca697a2c65d2"
+      },
+      {
+        "name": "wheat_stripe_rust_Bing_0184.jpg",
+        "sha256": "8853355496a79b9077980c88a27c105d70eba950584c81dc09c896c922d894d3"
+      },
+      {
+        "name": "citrus_canker_252.jpg",
+        "sha256": "55ac01a523e24aad4c980d5f8a0d3c70aa6050c61f00165e58a9991995d3a6de"
+      },
+      {
+        "name": "soybean_downy_mildew_Bing_0161.jpg",
+        "sha256": "121fec62b6b652c3713342e6e7b6d27aec555eb6f4d841c84c46956c9803834f"
+      },
+      {
+        "name": "wheat_septoria_blotch_blotch (107).jpg",
+        "sha256": "caa56bd8d4aae7c475f9145079a138a883c086cabf7d7edbd316f1eb06b169b5"
+      },
+      {
+        "name": "basil_downy_mildew_google_0002.jpg",
+        "sha256": "109f67972b602b76d49d98ed84f5c971b0e641287a929d0c4e8dddcf07f1b78c"
+      },
+      {
+        "name": "potato_late_blight_12.jpg",
+        "sha256": "7487fffa90a49545a83eef74248bdef5097c74115b3356345a929e8503dd90df"
+      },
+      {
+        "name": "potato_early_blight_google_0007.jpg",
+        "sha256": "9962378a6ed4d25e711fc52988b0323eb7589826abaa7931f8d6508a12e14223"
+      },
+      {
+        "name": "wheat_septoria_blotch_Bing_0035.jpg",
+        "sha256": "3f32aa4dcab8ce36c51bda44fbdd92a6207947783df395ff6a71acb250efe16d"
+      },
+      {
+        "name": "tobacco_blue_mold_Bing_0109.jpg",
+        "sha256": "44691bae20b8fd5f87da6c959a519ed63c842c65c4b3f49a30a85883a533fa02"
+      },
+      {
+        "name": "tomato_yellow_leaf_curl_virus_1.jpg",
+        "sha256": "2dbca3fcbc0404a40be1a4ca71ecf8dbe1fbd0b8c9fe52b12bfd179cc9dad867"
+      },
+      {
+        "name": "cucumber_angular_leaf_spot_google_0087.jpg",
+        "sha256": "18f01f23c95b7ac2ec299d5ce5f16125859b6fab8b073357c1a5f3c12c8c790c"
+      },
+      {
+        "name": "wheat_head_scab_Bing_0078.jpg",
+        "sha256": "e442f7f9e73f9fc77cc9c51d7986bf172b62689e0a7d248f08d46fb5232b30fa"
+      },
+      {
+        "name": "apple_mosaic_virus_google_0118.jpg",
+        "sha256": "5e49ab5cde785f953a439bac4efb066ac8ef90b6f96812bfabea00de39d849b3"
+      },
+      {
+        "name": "cabbage_alternaria_leaf_spot_google_0091.jpg",
+        "sha256": "38779967a0c5374b72a7a836d93932e2daf15ed3d736e8a14ee298b97c941326"
+      },
+      {
+        "name": "wheat_bacterial_leaf_streak_(black_chaff)_Bing_0018.jpg",
+        "sha256": "adfe72a1be2f09e83baf7585e8125ea5de4c6d96ebd0ec0ff3a0cf96c5496020"
+      },
+      {
+        "name": "cucumber_powdery_mildew_62.jpg",
+        "sha256": "624b84cf1957bcd16ff52d1d8fad6dce54989cbe8cbf6085caf1c34ae1309d70"
+      },
+      {
+        "name": "zucchini_powdery_mildew_Bing_0045.jpg",
+        "sha256": "e4113536e94ed939b5fdd50227c64f893a901fb80cf7774dd6b28f170cb085c2"
+      },
+      {
+        "name": "maple_tar_spot_google_0008.jpg",
+        "sha256": "fc75ec6a0fe8fe407f6a957f71145889e58939761475db3959bc96f10a1e43fd"
+      },
+      {
+        "name": "broccoli_downy_mildew_google_0275.jpg",
+        "sha256": "c97f3f6d5d78efae48d7910e5a503872cda9f03ee2af4049db9c635f3d8667b9"
+      },
+      {
+        "name": "ginger_leaf_spot_34.jpg",
+        "sha256": "4c3215b0c156d90cb54e5e5a390099371b08c1a868a11eff419f5a2e935208ef"
+      },
+      {
+        "name": "soybean_frog_eye_leaf_spot_Google_0018.jpg",
+        "sha256": "30cee5d01978b96151e1944893ec8eebdd70506d628286d1f46f434fe1bf226b"
+      },
+      {
+        "name": "citrus_canker_210.jpg",
+        "sha256": "d465f5164315e55d08a6239b7cbc58ae390c7750bae158f05d56e606e82c9271"
+      },
+      {
+        "name": "squash_powdery_mildew_45.jpg",
+        "sha256": "6361b4c68c29545867802a9d64e68ea184c5cbd577061937cb4d996b69c807e8"
+      },
+      {
+        "name": "apple_black_rot_google_0062.jpg",
+        "sha256": "1d2f938f39b8fee146e421b155e3c4c9db0ee3da5ebcaefd6394131163647368"
+      },
+      {
+        "name": "cucumber_powdery_mildew_20.jpg",
+        "sha256": "86387b3369415a161af3752712ff011918beff38a35ed0f22d534c4bb51d9904"
+      },
+      {
+        "name": "tomato_late_blight_175.jpg",
+        "sha256": "aa5d53d26915df498fe802e7f09b82ead6a9db8c2a0bf1d126627ff51a6d8710"
+      },
+      {
+        "name": "citrus_canker_google_0197.jpg",
+        "sha256": "442b465116f11dd38f1b50a46ec5f1add47379536a7e40c3ef984236b081a0f9"
+      },
+      {
+        "name": "tomato_late_blight_google_0189.jpg",
+        "sha256": "36d3e119208a1f61c719ff6938dc4142fb6aa3efe7c3af9d053683f1ac81edfa"
+      },
+      {
+        "name": "broccoli_alternaria_leaf_spot_Bing_0044.jpg",
+        "sha256": "aafb1ccf7af82070474d4b77a06035eab29cdd02d50a9ca41c70cc86349607eb"
+      },
+      {
+        "name": "wheat_stripe_rust_Bing_0073.jpg",
+        "sha256": "83d05fb793d0c8f64165100e0683adc56bd0808c97e0df9e95a910f2b5536963"
+      },
+      {
+        "name": "ginger_sheath_blight_77.jpg",
+        "sha256": "2119dbbebb1207750642db90ab533c66da1e72e02e2087441138c8bbcaff0788"
+      },
+      {
+        "name": "zucchini_downy_mildew_Google_0137.jpg",
+        "sha256": "ff1b759961c895a486d210512cb61125eb791536e18bc2ded5e5ece05d6023f7"
+      },
+      {
+        "name": "wheat_stem_rust_Bing_0180.jpg",
+        "sha256": "818b8e0d141e0e661742723de41d4b4a299b4e599c68979479b95f71962846de"
+      },
+      {
+        "name": "coffee_leaf_rust_google_0038.jpg",
+        "sha256": "56cffae0be832bed4642543f1e06091d391ab3cab380977d39395a642a94a355"
+      },
+      {
+        "name": "plum_pocket_disease_google_0031.jpg",
+        "sha256": "019f2c0e6d4a8ad64202362becd3c88407e5a9f342beb7daade6e586cc673f02"
+      },
+      {
+        "name": "citrus_canker_277.jpg",
+        "sha256": "92b835820f7dce3cc41424e5db2a578d237fe5f1be164d5585eb54ede08d8cd5"
+      },
+      {
+        "name": "wheat_bacterial_leaf_streak_(black_chaff)_Google_0099.jpg",
+        "sha256": "3a26d9dad3ea3446f9e7eff07a9aa13c48a9b3a103f46d7f2c62446a1f7050c3"
+      },
+      {
+        "name": "tomato_yellow_leaf_curl_virus_21.jpg",
+        "sha256": "b428555624267500da3aadc355409b9b086eb31d8a09769da74534e727bc17f8"
+      },
+      {
+        "name": "apple_black_rot_156.jpg",
+        "sha256": "6a68128cde309568509b6df4f4319568c176204c7238b4144d97aea0b73bdbb3"
+      },
+      {
+        "name": "wheat_septoria_blotch_blotch (42).jpg",
+        "sha256": "fcfc2ced7a07eece6d6d365deceb0c70cfe04e9f662a07e0f1d999bb3eb0e2ed"
+      },
+      {
+        "name": "grape_downy_mildew_google_0360.jpg",
+        "sha256": "31eac84aac90a4732b708a36b47cac9d81d3f6814c513bf3d7b890e2fc72e34f"
+      },
+      {
+        "name": "tomato_early_blight_216.jpg",
+        "sha256": "6e456e6cc631837da19aa3f18e8d7c8700d711cf9eaa72abfc9d858fce17a8eb"
+      },
+      {
+        "name": "apple_scab_1.jpg",
+        "sha256": "e0ef3ff9e2112a0834646bfefd60c5774313b844475b9d1db0c316ed44d5c181"
+      },
+      {
+        "name": "broccoli_ring_spot_Bing_0024.jpg",
+        "sha256": "00fc8889e1a4300931721faec833aae3360fc1e538679e18aea301f25d0d2a50"
+      },
+      {
+        "name": "peach_rust_Bing_0010.jpg",
+        "sha256": "4e78998b6ad00b30b25552723618edf66820d40190b51fffef8081691e66a59a"
+      },
+      {
+        "name": "grape_downy_mildew_114.jpg",
+        "sha256": "30f5698955452a450843d4b10dcaf92318992df0c11e2ad97b9ae28d8b91bf8e"
+      },
+      {
+        "name": "cucumber_angular_leaf_spot_10.jpg",
+        "sha256": "51f45d451a4670db9031f55d2b3edbcde29f1c91df0c7574f00e4841ea3b0157"
+      },
+      {
+        "name": "banana_cordana_leaf_spot_Bing_0008.jpg",
+        "sha256": "b583d8fce5d0c6466674f0648d7f6761dae4dc63f393f443b0c66fec47acc1e0"
+      },
+      {
+        "name": "cucumber_angular_leaf_spot_143.jpg",
+        "sha256": "cdeebbec9b969b4e55c38554c33639ea5d205ea417d3b17adbd6516a0a9b7d81"
+      },
+      {
+        "name": "wheat_loose_smut_Baidu_0003.jpg",
+        "sha256": "1b77dbbf75d1a6ced17efa6b4ef162709bb2ba4e485ffb2835cbc829e1286edc"
+      },
+      {
+        "name": "bell_pepper_blossom_end_rot_Bing_0050.jpg",
+        "sha256": "c3faae558dba8d5edc54b11da4e4df8708c06b4b76e5ed1a973ed86d696c4277"
+      },
+      {
+        "name": "tomato_early_blight_12.jpg",
+        "sha256": "42feb41901ba562c5b718342645dd5997ed89014cf7eca9118580555df69d108"
+      },
+      {
+        "name": "bean_halo_blight_google_0152.jpg",
+        "sha256": "3bae99090b163778e3d03eff150c6ef9732bbee1998d9ba0a4c2efaab6c8a650"
+      },
+      {
+        "name": "tomato_yellow_leaf_curl_virus_google_0005.jpg",
+        "sha256": "5f17cd73f0a09a38e9bc695171169a1f9d8d6f3bedc4e4f11e91923c5a07ae43"
+      },
+      {
+        "name": "cabbage_downy_mildew_Bing_0128.jpg",
+        "sha256": "0f63d3afe6ccadc3b5d0e1d6d0170dc6d050b12131bfed4ca92fa550419a0327"
+      },
+      {
+        "name": "carrot_alternaria_leaf_blight_Bing_0030.jpg",
+        "sha256": "fb4a8b5d5c6eccdffc992961c5aaa58e23c49bee5ee55aaf216aafdc8177fa6f"
+      },
+      {
+        "name": "tobacco_frogeye_leaf_spot_Google_0056.jpg",
+        "sha256": "856c736f2b77e2dfa41214a5fe55160417527a88618c40ba3e7ed974766c7335"
+      },
+      {
+        "name": "wheat_head_scab_Baidu_0436.jpg",
+        "sha256": "c2524ec679a9751a3e2038d04182e5c5ff97318f99aed3fc2a08cbb09ec99322"
+      },
+      {
+        "name": "citrus_canker_327.jpg",
+        "sha256": "b062b4d98c7f6464421b6d0772e33d14e739866dd879c0f47d037bbd1980e550"
+      },
+      {
+        "name": "cucumber_powdery_mildew_39.jpg",
+        "sha256": "1a090b8772e2b3b59d52ffca7604877b2dabefa886b970ef3a2365c27d6fa111"
+      },
+      {
+        "name": "tomato_septoria_leaf_spot_google_0132.jpg",
+        "sha256": "ad8a1830d0d9db5daa0775e5b1b633ea7465276a00827a4e61105e0233e7f57f"
+      },
+      {
+        "name": "wheat_stem_rust_Bing_0046.jpg",
+        "sha256": "0f161668e9fe817d7a965d2f3a8e8a99181a57a3fdf99a6f70d19754ed379a7b"
+      },
+      {
+        "name": "soybean_downy_mildew_Google_0029.jpg",
+        "sha256": "1ce0d7885a95e1d9416be9c566a3448dd7b0375e8ac0dcf58c80ff22fc771f68"
+      },
+      {
+        "name": "corn_northern_leaf_blight_41.jpg",
+        "sha256": "560979889badb38ff05c957ac391ef9613b84c47f02ff750fd476582e9b2f844"
+      },
+      {
+        "name": "wheat_bacterial_leaf_streak_(black_chaff)_Google_0086.jpg",
+        "sha256": "928ce9f992a0951887d4638068988af37dc8fca22b621a6a28fe788b63a3b9f1"
+      },
+      {
+        "name": "coffee_leaf_rust_google_0085.jpg",
+        "sha256": "a96dd962b21bbb70e55f6b92dd9e7075424dac175a3109feeeff24b8ad8235f1"
+      },
+      {
+        "name": "grape_downy_mildew_212.jpg",
+        "sha256": "decdce67e9c10a2730de3ae38b265c06b5f6f520d880805113408156c10c3562"
+      },
+      {
+        "name": "rice_blast_21.jpg",
+        "sha256": "440cde8f6b0edcb91df36a7b84430e106051ec0836dcaab4b51b776d7c41f6a5"
+      },
+      {
+        "name": "plum_pocket_disease_google_0004.jpg",
+        "sha256": "61c2dee4ae21d9ee1b57a659f215307ff3b1c11d2de6a129338bed1add9f4b0a"
+      },
+      {
+        "name": "soybean_mosaic_Baidu_0019.jpg",
+        "sha256": "bcfb7b6215140a156f1c452846e2ae84253934c953f3b141286830083d808f67"
+      },
+      {
+        "name": "tomato_mosaic_virus_112.jpg",
+        "sha256": "8ae79b92883c95a3ba4044c3ebc0605417833f0a1010558024c5e94d2c780283"
+      },
+      {
+        "name": "squash_powdery_mildew_130.jpg",
+        "sha256": "3c7a4d87e546d72e6f522f3061d491a4b1da1a109ee326bae22cbf9e38fe34ab"
+      },
+      {
+        "name": "cabbage_black_rot_Google_0050.jpg",
+        "sha256": "e9fdd559b63730b7d405b695f117aad1b78a0f2c327fbe5913f8be9b89099505"
+      },
+      {
+        "name": "cucumber_angular_leaf_spot_60.jpg",
+        "sha256": "0541f5b81f2a023965e6cd5becba8d716ea462ac53a5569f3a0bfe5cf558126b"
+      },
+      {
+        "name": "corn_rust_google_0066.jpg",
+        "sha256": "85161728c306773fae03ca4d1dd3bf950dd6e2157031d8c3b8cf7fc461d44f70"
+      },
+      {
+        "name": "basil_downy_mildew_google_0018.jpg",
+        "sha256": "6057b87676c50de65fdf548e080a2785ee9244d9fa1920713c0abad1222e76af"
+      }
+    ]
+  },
+  "recovery_note": "Reconstructed from written TFLites, equivalent base manifest, deterministic calibration selection, and export log after Windows converter exited during final teardown.",
+  "samples_csv_sha256": "fa2d724d2738d04a4fcede0270ef49275862d7a42910dba8b9e7a3bfb42779e3",
+  "eval_script_sha256": "3730f6ad3095637e989c43fd5ef0f63211f6fc0b9cf36e26ee633ccd58de36c9"
+}

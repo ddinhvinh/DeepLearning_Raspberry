@@ -1,0 +1,143 @@
+{
+  "runtime": "ai-edge-litert 2.4.1",
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "numpy": "2.5.5",
+  "platform": "Linux-6.18.50+rpt-rpi-v8-aarch64-with-glibc2.41",
+  "machine": "aarch64",
+  "cpuinfo": "Architecture:                            aarch64\nCPU op-mode(s):                          32-bit, 64-bit\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               ARM\nModel name:                              Cortex-A72\nModel:                                   3\nThread(s) per core:                      1\nCore(s) per cluster:                     4\nSocket(s):                               -\nCluster(s):                              1\nStepping:                                r0p3\nFrequency boost:                         disabled\nCPU(s) scaling MHz:                      61%\nCPU max MHz:                             1800.0000\nCPU min MHz:                             600.0000\nBogoMIPS:                                108.00\nFlags:                                   fp asimd evtstrm crc32 cpuid\nL1d cache:                               128 KiB (4 instances)\nL1i cache:                               192 KiB (4 instances)\nL2 cache:                                1 MiB (1 instance)\nNUMA node(s):                            2\nNUMA node0 CPU(s):                       0-3\nNUMA node1 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Vulnerable\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected",
+  "os": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.7\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"",
+  "threads": 4,
+  "warmup": 20,
+  "repeats": 3,
+  "test_count": 1561,
+  "smoke_test_only": false,
+  "benchmark_scope": "invoke only and input/output conversion, no image decode/resize/display",
+  "models": {
+    "fast_fp32": {
+      "input_dtype": "float32",
+      "output_dtype": "float32",
+      "input_quantization": [
+        0.0,
+        0
+      ],
+      "output_quantization": [
+        0.0,
+        0
+      ],
+      "tensor_dtypes": {
+        "float32": 107,
+        "int32": 3
+      },
+      "temp_before": "temp=36.5'C",
+      "throttled_before": "throttled=0x0",
+      "temp_after": "temp=55.0'C",
+      "throttled_after": "throttled=0x0"
+    },
+    "fast_dynamic": {
+      "input_dtype": "float32",
+      "output_dtype": "float32",
+      "input_quantization": [
+        0.0,
+        0
+      ],
+      "output_quantization": [
+        0.0,
+        0
+      ],
+      "tensor_dtypes": {
+        "float32": 87,
+        "int32": 10,
+        "int8": 34
+      },
+      "temp_before": "temp=53.5'C",
+      "throttled_before": "throttled=0x0",
+      "temp_after": "temp=58.9'C",
+      "throttled_after": "throttled=0x0"
+    },
+    "enet_fp32": {
+      "input_dtype": "float32",
+      "output_dtype": "float32",
+      "input_quantization": [
+        0.0,
+        0
+      ],
+      "output_quantization": [
+        0.0,
+        0
+      ],
+      "tensor_dtypes": {
+        "float32": 191,
+        "int32": 18
+      },
+      "temp_before": "temp=58.4'C",
+      "throttled_before": "throttled=0x0",
+      "temp_after": "temp=66.7'C",
+      "throttled_after": "throttled=0x0"
+    },
+    "enet_dynamic": {
+      "input_dtype": "float32",
+      "output_dtype": "float32",
+      "input_quantization": [
+        0.0,
+        0
+      ],
+      "output_quantization": [
+        0.0,
+        0
+      ],
+      "tensor_dtypes": {
+        "float32": 166,
+        "int32": 18,
+        "int8": 26
+      },
+      "temp_before": "temp=64.7'C",
+      "throttled_before": "throttled=0x0",
+      "temp_after": "temp=70.6'C",
+      "throttled_after": "throttled=0x0"
+    },
+    "fast_full_int8": {
+      "input_dtype": "int8",
+      "output_dtype": "int8",
+      "input_quantization": [
+        0.003921568859368563,
+        -128
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128
+      ],
+      "tensor_dtypes": {
+        "int8": 76,
+        "int32": 34
+      },
+      "temp_before": "temp=69.1'C",
+      "throttled_before": "throttled=0x0",
+      "temp_after": "temp=69.1'C",
+      "throttled_after": "throttled=0x0"
+    },
+    "enet_full_int8": {
+      "input_dtype": "int8",
+      "output_dtype": "int8",
+      "input_quantization": [
+        0.1520138680934906,
+        -6
+      ],
+      "output_quantization": [
+        0.00390625,
+        -128
+      ],
+      "tensor_dtypes": {
+        "int8": 157,
+        "int32": 52
+      },
+      "temp_before": "temp=67.6'C",
+      "throttled_before": "throttled=0x0",
+      "temp_after": "temp=66.7'C",
+      "throttled_after": "throttled=0x0"
+    }
+  },
+  "temperature_before": "temp=36.5'C",
+  "throttled_before": "throttled=0x0",
+  "temperature_after": "temp=64.7'C",
+  "throttled_after": "throttled=0x0"
+}

@@ -1,6 +1,6 @@
 # Raspberry Pi 4 revision evaluation
 
-This folder contains the outputs from the full paired evaluation described in the root README. It does not include PlantSeg images, masks, checkpoints, or model bundles.
+This folder contains the earlier four-configuration evaluation of FP32 and dynamic-range quantization. The [six-configuration evaluation](../pi4_int8_results_20261129/) also covers full INT8 and supplies all six model files.
 
 ## Run and provenance
 

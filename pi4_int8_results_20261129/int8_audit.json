@@ -1,0 +1,63 @@
+[
+  {
+    "file": "fast_full_int8.tflite",
+    "sha256": "2a9901cc84a2ddad9d68f0422920eb50f9f4354ec004624fb313f69b2e753f4d",
+    "input": {
+      "dtype": "INT8",
+      "scale": 0.003921568859368563,
+      "zero_point": -128
+    },
+    "output": {
+      "dtype": "INT8",
+      "scale": 0.00390625,
+      "zero_point": -128
+    },
+    "tensor_types": {
+      "INT8": 76,
+      "INT32": 34
+    },
+    "operators": {
+      "CONV_2D": 22,
+      "DEPTHWISE_CONV_2D": 9,
+      "ADD": 3,
+      "AVERAGE_POOL_2D": 3,
+      "RESIZE_BILINEAR": 5,
+      "CONCATENATION": 1,
+      "LOGISTIC": 1
+    },
+    "integer_graph": true
+  },
+  {
+    "file": "enet_full_int8.tflite",
+    "sha256": "23be15b2abbd4b1be86ff0d7c895ba01363c1df86937170328a35a27c6ef7e94",
+    "input": {
+      "dtype": "INT8",
+      "scale": 0.1520138680934906,
+      "zero_point": -6
+    },
+    "output": {
+      "dtype": "INT8",
+      "scale": 0.00390625,
+      "zero_point": -128
+    },
+    "tensor_types": {
+      "INT8": 156,
+      "INT32": 52
+    },
+    "operators": {
+      "CONV_2D": 31,
+      "MAX_POOL_2D": 3,
+      "CONCATENATION": 1,
+      "MUL": 1,
+      "ADD": 11,
+      "PRELU": 33,
+      "PAD": 2,
+      "SHAPE": 3,
+      "STRIDED_SLICE": 3,
+      "PACK": 3,
+      "TRANSPOSE_CONV": 3,
+      "LOGISTIC": 1
+    },
+    "integer_graph": true
+  }
+]

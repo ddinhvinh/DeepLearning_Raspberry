@@ -1,0 +1,3 @@
+﻿model,delta_iou_pp,delta_dice_pp,images_iou_decreased,images_iou_equal,images_iou_increased
+fast_dynamic,-0.045284489157679235,-0.0436563490184919,800,9,752
+enet_dynamic,0.0027502897694332146,0.0019392238715430384,749,3,809

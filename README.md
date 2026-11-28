@@ -1,324 +1,94 @@
-# 🌿 Nghiên cứu và Triển khai Mô hình Phân vùng Ảnh sử dụng Học sâu trên Raspberry Pi
-
-> **Báo cáo Nghiên cứu Khoa học** — Trường Đại học Thăng Long, Khoa Công nghệ Thông tin
->
-> Nghiên cứu và đánh giá mô hình **Semantic Segmentation** nhẹ (Fast-SCNN & ENet) cho bài toán phân vùng bệnh cây trồng trên **Raspberry Pi 4**. Kết quả cho thấy **Fast-SCNN** là mô hình tối ưu nhất để triển khai trên thiết bị edge, với hiệu suất vượt trội so với ENet về cả độ chính xác lẫn tốc độ.  
-
----
-
-## 📋 Mục lục
-
-- [Giới thiệu](#-giới-thiệu)
-- [Kiến trúc mô hình](#-kiến-trúc-mô-hình)
-- [Cấu trúc dự án](#-cấu-trúc-dự-án)
-- [Yêu cầu môi trường](#-yêu-cầu-môi-trường)
-- [Cài đặt](#-cài-đặt)
-- [Dataset](#-dataset)
-- [Hướng dẫn sử dụng](#-hướng-dẫn-sử-dụng)
-- [Kết quả](#-kết-quả)
-- [Tác giả](#-tác-giả)
-
----
-
-## 📖 Giới thiệu
-
-Dự án này nghiên cứu và triển khai hai mô hình **lightweight semantic segmentation** cho bài toán **phân vùng nhị phân (binary segmentation)** bệnh cây trồng trên **Raspberry Pi 4**, nhằm tìm ra mô hình học sâu tốt nhất phù hợp với thiết bị edge có tài nguyên hạn chế.
-
-Hai mô hình được đánh giá:
-
-| Mô hình | Vai trò | Đặc điểm |
-|---------|---------|-----------|
-| **Fast-SCNN** ⭐ | **Mô hình chính (đề xuất)** | Learning to Downsample + Feature Fusion + Pyramid Pooling — cho kết quả tốt nhất trên Raspberry Pi 4 |
-| **ENet** | Mô hình so sánh | Encoder-Decoder hiệu quả với Bottleneck blocks + PReLU |
-
-### 🏆 Kết luận nghiên cứu
-
-> **Fast-SCNN** được chọn là mô hình tốt nhất cho triển khai trên Raspberry Pi 4, với **Binary Accuracy cao hơn (86.32% vs 83.29%)**, **Dice và IoU vượt trội**, và đặc biệt **tốc độ gấp ~3 lần** so với ENet (23.34 FPS vs 7.94 FPS). ENet chỉ được sử dụng thêm để làm cơ sở so sánh, đánh giá hiệu quả của Fast-SCNN.
-
-### Tính năng chính
-
-- ✅ Huấn luyện với **BCE + Dice Loss** kết hợp
-- ✅ Đánh giá bằng **Dice Coefficient** và **IoU Score**
-- ✅ Data augmentation (flip, brightness)
-- ✅ Hỗ trợ inference đơn ảnh hoặc thư mục
-- ✅ Xuất overlay trực quan (ảnh gốc + mask dự đoán)
-- ✅ Chuyển đổi sang **TFLite INT8** để chạy trực tiếp trên Raspberry Pi
-- ✅ Cung cấp sẵn model weights (`.keras`) và **TFLite** (`.tflite`)
-
----
-
-## 🧠 Kiến trúc mô hình
-
-### Fast-SCNN ⭐ (Mô hình đề xuất)
+# Phân vùng bệnh cây trồng trên Raspberry Pi 4
 
-```
-Input (256×256×3)
-  → Learning to Downsample (Conv + DSConv, stride 2)
-  → Global Feature Extractor (Bottleneck blocks + Pyramid Pooling)
-  → Feature Fusion Module
-  → Classifier (DSConv + Conv 1×1 sigmoid)
-  → Bilinear Upsample → Output (256×256×1)
-```
+Repository chứa mã nguồn Fast-SCNN và ENet cho phân vùng nhị phân vùng bệnh cây trồng, cùng một quy trình đánh giá TFLite trên Raspberry Pi 4. Nghiên cứu này đánh giá các checkpoint hiện có; không đề xuất kiến trúc mạng mới.
 
-### ENet (Mô hình so sánh)
+> **Lưu ý về bản thảo:** `paper.tex` và `references.bib` được giữ nguyên theo yêu cầu. Bản thảo vẫn có số liệu và mô tả cũ; chưa được đồng bộ với lần đánh giá mới. Xem [AMENDMENTS.md](revision_results/AMENDMENTS.md) và [DOI_REVIEW.md](revision_results/DOI_REVIEW.md) trước khi sử dụng nội dung trong bài báo.
 
-```
-Input (256×256×3)
-  → Initial Block (Conv + MaxPool concat)
-  → Encoder (Bottleneck blocks, downsample ×2)
-  → Decoder (Transpose Conv, upsample ×3)
-  → Conv2DTranspose sigmoid → Output (256×256×1)
-```
+## Kết quả đánh giá Raspberry Pi 4
 
----
+Đánh giá mới chạy trên Raspberry Pi 4 Model B Rev 1.5, Debian 13.7, Python 3.13.5 và ai-edge-litert 2.4.1. Chất lượng được tính trên toàn bộ 1.561 ảnh test. Bảng dưới báo cáo IoU/Dice macro theo ảnh; thời gian là invoke của mô hình, không phải tốc độ video đầu-cuối.
 
-## 📁 Cấu trúc dự án
+| Mô hình | Biến thể | IoU macro | Dice macro | Kích thước (byte) | Mean invoke (ms) | P95 (ms) | Invoke FPS |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Fast-SCNN | FP32 | 0.470941 | 0.592699 | 2,149,928 | 14.483 | 14.705 | 69.05 |
+| Fast-SCNN | Dynamic-range | 0.470489 | 0.592262 | 648,528 | 17.859 | 18.624 | 55.99 |
+| ENet | FP32 | 0.419470 | 0.547181 | 624,412 | 51.595 | 51.962 | 19.38 |
+| ENet | Dynamic-range | 0.419498 | 0.547200 | 203,912 | 51.560 | 51.909 | 19.39 |
 
-```
-.
-├── models/                           # Kiến trúc mô hình + weights
-│   ├── fast_scnn.py                  # Định nghĩa kiến trúc Fast-SCNN
-│   ├── enet.py                       # Định nghĩa kiến trúc ENet
-│   ├── final_model_fast.keras        # Pretrained Fast-SCNN (~2.5 MB)
-│   ├── final_model_enet.keras        # Pretrained ENet (~0.8 MB)
-│   ├── fast_scnn_model.tflite        # TFLite INT8 Fast-SCNN (~636 KB)
-│   └── enet_model.tflite             # TFLite INT8 ENet (~204 KB)
-├── splits/
-│   ├── train.txt                     # Danh sách file train
-│   ├── val.txt                       # Danh sách file validation
-│   └── test.txt                      # Danh sách file test
-├── prepare_plantseg_binary.py        # Tiền xử lý PlantSeg → binary mask
-├── tf_dataset.py                     # TF data pipeline (load, augment, batch)
-├── check_dataset.py                  # Kiểm tra tính toàn vẹn dataset
-├── train.py                          # Script huấn luyện mô hình
-├── evaluate.py                       # Đánh giá mô hình trên tập test
-├── infer_image.py                    # Inference trên 1 ảnh
-├── infer_folder.py                   # Inference batch trên cả thư mục
-├── paper.tex                         # Mã nguồn Báo cáo nghiên cứu khoa học (LaTeX)
-├── references.bib                    # Tài liệu tham khảo cho báo cáo (BibTeX)
-├── figures/                          # Hình ảnh minh họa cho báo cáo
-├── .gitignore
-└── README.md
-```
+Dynamic-range giảm dung lượng file 69.83% với Fast-SCNN và 67.34% với ENet. Bốn biến thể dùng cùng split, tiền xử lý và ngưỡng p > 0.5. Dynamic-range vẫn dùng input/output float32; đây không phải full-integer INT8. FPS được tính từ mean invoke latency; benchmark dùng 50 ảnh cố định, 20 lượt warm-up, 3 lần lặp và 4 luồng. Đo thời gian không gồm giải mã ảnh, resize ảnh gốc, camera, hiển thị hoặc xử lý video.
 
----
+Đây là một lần chạy trên một Pi. Thí nghiệm không đo RAM, công suất hay năng lượng, và không xác nhận FPS video hoặc hoạt động camera thời gian thực. Nhiệt độ ghi nhận 54.0°C trước và 76.9°C sau; cờ throttling là 0x0.
 
-## ⚙️ Yêu cầu môi trường
+CSV, manifest, thông tin môi trường và bốn mẫu trực quan nằm trong [revision_results/](revision_results/). Checkpoint gốc và dữ liệu PlantSeg không được lưu trong Git.
 
-| Thành phần | Phiên bản khuyến nghị |
-|-----------|----------------------|
-| Python | 3.9 – 3.11 |
-| TensorFlow | ≥ 2.12 |
-| NumPy | ≥ 1.23 |
-| Pillow | ≥ 9.0 |
-| pandas | ≥ 1.5 *(chỉ cần cho `prepare_plantseg_binary.py`)* |
+## Nội dung repository
 
----
+- models/: mã định nghĩa kiến trúc Fast-SCNN và ENet
+- splits/: danh sách train/validation/test dùng trong dự án
+- prepare_plantseg_binary.py, tf_dataset.py, train.py: chuẩn bị dữ liệu và mã huấn luyện
+- evaluate.py, infer_image.py, infer_folder.py: đánh giá và suy luận hiện có
+- review_experiment.py: đóng gói test cache/checkpoint và đánh giá paired FP32/dynamic-range
+- paper.tex, references.bib: bản thảo/bibliography gốc được giữ nguyên; tài liệu đề xuất sửa nằm trong revision_results/
+- revision_results/: CSV, JSON và hình của đánh giá mới
 
-## 🚀 Cài đặt
+Các file checkpoint cần để chạy prepare không được lưu trong Git. Tên mong đợi: models/final_model_fast.keras và models/final_model_enet.keras. Kết quả đã công bố trong revision_results/ chỉ áp dụng cho checkpoint hashes ghi ở manifest.json.
 
-### 1. Clone repository
+## Dataset và giấy phép
 
-```bash
-git clone https://github.com/ddinhvinh/DeepLearning_Raspberry.git
-cd DeepLearning_Raspberry
-```
+Dùng PlantSeg v7 từ [Zenodo](https://zenodo.org/records/17719108), DOI 10.5281/zenodo.17719108. Bộ dữ liệu có 7.774 ảnh và mask. Split trong bản sao được đánh giá gồm 5.367 train, 846 validation và 1.561 test. Hãy kiểm tra license và attribution theo từng dòng trong Metadata.csv; các ảnh/mask dataset không thuộc giấy phép MIT của mã nguồn.
 
-### 2. Tạo virtual environment (khuyến nghị)
+Cấu trúc sau khi giải nén archive:
 
-```bash
-python -m venv venv
+    raw/plantseg_raw/
+      images/
+      annotations/
+      Metadata.csv
 
-# Windows
-venv\Scripts\activate
+Tiền xử lý:
 
-# Linux / macOS / Raspberry Pi
-source venv/bin/activate
-```
+    python prepare_plantseg_binary.py
 
-### 3. Cài đặt dependencies
+## Môi trường và chạy đánh giá
 
-```bash
-pip install tensorflow numpy Pillow pandas
-```
+Môi trường export trên máy tính đã dùng Python 3.11.18 và TensorFlow 2.16.2. Pi dùng Debian 13.7, Python 3.13.5, NumPy 2.5.5 và ai-edge-litert 2.4.1. Đây là cấu hình của lần đánh giá này; không phải bằng chứng về môi trường huấn luyện ban đầu.
 
-> **Trên Raspberry Pi**, cài TensorFlow Lite runtime thay vì full TensorFlow:
->
-> ```bash
-> pip install tflite-runtime numpy Pillow
-> ```
+Trên máy tính, sau khi đặt checkpoint và processed_binary vào các đường dẫn nêu trên:
 
----
+    $env:TF_USE_LEGACY_KERAS = "1"
+    python review_experiment.py prepare --repo . --data-root processed_binary --bundle revision_bundle_v10
 
-## 📦 Dataset
+Chuyển script và bundle vào Pi, cài runtime trong virtual environment:
 
-Dự án sử dụng **PlantSeg Dataset** — *A Large-Scale In-the-wild Dataset for Plant Disease Segmentation* (~1.1 GB).
+    python3 -m venv ~/seg-env
+    source ~/seg-env/bin/activate
+    python -m pip install ai-edge-litert==2.4.1 numpy==2.5.5 Pillow==13.0
 
-### 🔗 Link tải
+Chạy kiểm tra khói 10 ảnh (không dùng số này trong báo cáo):
 
-| Nguồn | Link |
-|-------|------|
-| **Zenodo** | [📥 Tải PlantSeg Dataset](https://zenodo.org/records/17719108) |
+    python review_experiment.py eval --bundle revision_bundle_v10 --output smoke --limit 10
 
-> **Trích dẫn:** Wei, Tianqi; Chen, Zhi; Yu, Xin; Chapman, Scott; Melloy, Paul; Huang, Zi. *"A Large-Scale In-the-wild Dataset for Plant Disease Segmentation"*. Zenodo, 2025. DOI: [10.5281/zenodo.17719108](https://doi.org/10.5281/zenodo.17719108)
+Chạy đánh giá đầy đủ:
 
-### Cấu trúc dataset sau khi tải
+    python review_experiment.py eval --bundle revision_bundle_v10 --output results_pi --threads 4 --warmup 20 --repeats 3 --bench-images 50
 
-Giải nén và đặt vào thư mục `raw/`:
+Script xuất summary.csv, paired_delta.csv, per_image.csv, benchmark.csv, selected_samples.csv, environment.json, manifest.json và các hình mẫu. Không đưa bundle 1 GB hoặc toàn bộ dataset lên GitHub; dùng Zenodo cho dataset và giữ bundle/checkpoint ngoài source repository.
 
-```
-raw/
-└── plantseg_raw/
-    ├── images/
-    ├── annotations/
-    └── Metadata.csv
-```
+## Huấn luyện mô hình
 
-### Tiền xử lý dataset
+Các lệnh train.py trong repository là cấu hình mã nguồn, không phải log chứng minh checkpoint đã dùng đúng các tham số đó. Log huấn luyện gốc không có trong repository, vì vậy số epoch thực tế, seed, môi trường và phần cứng huấn luyện chưa được xác minh. Không dùng seed 42 của script đánh giá làm seed huấn luyện.
 
-```bash
-python prepare_plantseg_binary.py
-```
+Xem paper.tex và revision_results/README.md để biết phạm vi, định nghĩa metric và các giới hạn của kết quả.
 
-Script này sẽ:
-- Đọc `Metadata.csv` để xác định split (train / val / test)
-- Chuyển annotation thành **binary mask** (0 / 255)
-- Lưu vào `processed_binary/{train,val,test}/{images,masks}/`
-- Tạo file danh sách `splits/{train,val,test}.txt`
+## Tác giả
 
-### Kiểm tra dataset
+| MSSV | Họ và tên | GitHub |
+|---|---|---|
+| A50757 | Phạm Thùy Dương | [@pduonng29](https://github.com/pduonng29) |
+| A51067 | Đỗ Đình Vinh | [@ddinhvinh](https://github.com/ddinhvinh) |
+| A49612 | Hà Phạm Mai Linh | [@hpmlinh26](https://github.com/hpmlinh26) |
 
-```bash
-python check_dataset.py
-```
+GVHD: ThS. Ngô Mạnh Cường — Khoa Công nghệ Thông tin, Trường Đại học Thăng Long.
 
----
+## License
 
-## 📘 Hướng dẫn sử dụng
-
-### 🏋️ Huấn luyện (Training)
-
-```bash
-# Huấn luyện Fast-SCNN (mặc định — mô hình đề xuất)
-python train.py --data_root processed_binary --model fast_scnn --epochs 50 --batch_size 8 --lr 0.001
-
-# Huấn luyện ENet (để so sánh)
-python train.py --data_root processed_binary --model enet --epochs 50 --batch_size 8 --lr 0.001
-```
-
-**Tham số chính:**
-
-| Tham số | Mặc định | Mô tả |
-|---------|----------|-------|
-| `--data_root` | `D:\dataset\processed_binary` | Đường dẫn dataset đã xử lý |
-| `--model` | `fast_scnn` | Mô hình: `fast_scnn` hoặc `enet` |
-| `--img_size` | `256` | Kích thước ảnh đầu vào |
-| `--batch_size` | `8` | Batch size |
-| `--epochs` | `50` | Số epoch |
-| `--lr` | `0.001` | Learning rate |
-| `--save_root` | `outputs` | Thư mục lưu kết quả |
-
-**Kết quả huấn luyện** được lưu tại:
-
-```
-outputs/{model_name}/
-├── checkpoints/best.keras     # Model tốt nhất (theo val IoU)
-├── logs/train_log.csv         # Log huấn luyện
-├── logs/                      # TensorBoard logs
-└── saved_model/
-    ├── final_model.keras      # Model cuối cùng
-    └── saved_model/           # TF SavedModel format
-```
-
----
-
-### 📊 Đánh giá (Evaluate)
-
-```bash
-python evaluate.py \
-    --data_root processed_binary \
-    --model_path models/final_model_fast.keras \
-    --img_size 256 \
-    --batch_size 4
-```
-
-Kết quả hiển thị: **Loss**, **Binary Accuracy**, **Dice Coefficient**, **IoU Score**.
-
----
-
-### 🔍 Inference đơn ảnh
-
-```bash
-python infer_image.py \
-    --model_path models/final_model_fast.keras \
-    --image_path path/to/your/image.jpg \
-    --mask_path path/to/ground_truth.png \
-    --output_dir outputs/infer
-```
-
-Output gồm: `*_image.png`, `*_pred_mask.png`, `*_overlay.png`, `*_gt_mask.png` (nếu có).
-
----
-
-### 📂 Inference batch (cả thư mục)
-
-```bash
-python infer_folder.py \
-    --model_path models/final_model_fast.keras \
-    --image_dir processed_binary/test/images \
-    --mask_dir processed_binary/test/masks \
-    --limit 20 \
-    --output_dir outputs/infer_batch
-```
-
----
-
-## 📈 Kết quả
-
-Kết quả đánh giá trên tập test, sử dụng **mô hình TFLite INT8** chạy trực tiếp trên **Raspberry Pi 4**:
-
-| Mô hình | Binary Acc | Dice | IoU | Params (.keras) | Kích thước TFLite | FPS (RPi4) |
-|---------|-----------|------|-----|-----------------|-------------------|------------|
-| **Fast-SCNN** ⭐ | **86.32%** | **0.5924** | **0.4710** | 2.5 MB (~1.11M) | 636 KB | **23.34** |
-| ENet | 83.29% | 0.5473 | 0.4195 | 0.8 MB (~0.37M) | 204 KB | 7.94 |
-
-> **Nhận xét:** Fast-SCNN vượt trội ENet ở tất cả các chỉ số đánh giá. Đặc biệt, tốc độ inference trên Raspberry Pi 4 của Fast-SCNN (**23.34 FPS**) nhanh gấp **~3 lần** so với ENet (7.94 FPS), cho thấy Fast-SCNN là lựa chọn phù hợp nhất cho ứng dụng real-time trên thiết bị edge.
-
----
-
-## 📜 Báo cáo Nghiên cứu Khoa học
-
-Dự án này bao gồm mã nguồn báo cáo nghiên cứu khoa học hoàn chỉnh được soạn thảo bằng **LaTeX**. Báo cáo trình bày chi tiết toàn bộ quá trình nghiên cứu, từ cơ sở lý thuyết, kiến trúc mô hình (Fast-SCNN và ENet), kỹ thuật lượng tử hóa (INT8), cho đến đánh giá hiệu năng suy luận thực tế trên Raspberry Pi 4.
-
-- **File chính:** `paper.tex`
-- **Tài liệu tham khảo:** `references.bib`
-- **Hình ảnh:** Thư mục `figures/`
-
-**Biên dịch báo cáo (sử dụng pdflatex):**
-```bash
-pdflatex paper.tex
-bibtex paper
-pdflatex paper.tex
-pdflatex paper.tex
-```
-Hoặc có thể upload trực tiếp thư mục này lên **Overleaf** để biên dịch.
-
----
-
-## 👥 Tác giả
-
-| MSSV | Họ và Tên | GitHub |
-|------|-----------|--------|
-| A50757 | **Phạm Thùy Dương** | [@pduonng29](https://github.com/pduonng29) |
-| A51067 | **Đỗ Đình Vinh** | [@ddinhvinh](https://github.com/ddinhvinh) |
-| A49612 | **Hà Phạm Mai Linh** | [@hpmlinh26](https://github.com/hpmlinh26) |
-
-- **Lĩnh vực:** Khoa học Kỹ thuật và Công nghệ
-- **GVHD:** ThS. Ngô Mạnh Cường
-- **Đơn vị:** Khoa Công nghệ Thông tin — Trường Đại học Thăng Long
-
----
-
-## 📄 License
-
-Dự án này được phát hành dưới [MIT License](LICENSE).
+Mã nguồn được phát hành theo [MIT License](LICENSE). PlantSeg và các hình dựa trên ảnh PlantSeg có license/attribution riêng.
